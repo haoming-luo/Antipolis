@@ -4,8 +4,9 @@
 
 <h1 align="center">Antipolis 计划</h1>
 
-<p align="center"><b>从一辆遥控小车出发，投身物理 AI。</b><br>
-A journey into Physical AI, from a single toy car to teams of robots.</p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
+
+<p align="center">一场关于机器人协作的长期实验</p>
 
 <p align="center">
   <a href="docs/manual.md">操作手册</a> ·
@@ -46,9 +47,9 @@ A journey into Physical AI, from a single toy car to teams of robots.</p>
   <img src="docs/images/duet.png" width="29%" alt="双车追浪预演">
 </p>
 
-我们对机器人控制与多机器人协同的探索，就从这两辆小车开始。
+这两辆小车，是我们探索物理 AI（Physical AI）的起点。
 
-**Antipolis 计划，是我们投身物理 AI（Physical AI）的起点。**
+我希望有一天，再打开 Antipolis 的「车库」，里面已经住着各式各样的机器人。到那时，我们可以给它们再排一支「追浪」。
 
 ---
 
