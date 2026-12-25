@@ -1,0 +1,4 @@
+// Local.xcconfig is optional. Never commit account or vehicle details.
+ANTIPOLIS_BLUE =
+ANTIPOLIS_AMBER =
+#include? "Local.xcconfig"

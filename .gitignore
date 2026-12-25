@@ -1,0 +1,25 @@
+# Per-developer settings and device data
+Local.xcconfig
+*.pklg
+*.pcap*
+*.mobileprovision
+*.p12
+*.cer
+*.pem
+*.log
+.env*
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/
+.DS_Store
+build/
+DerivedData/
+*.app/
+*.ipa
+*.xcarchive/
+*.zip
+.cache/
+node_modules/
+__pycache__/
+screenshots/
+/*.png

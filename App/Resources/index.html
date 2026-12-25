@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#f1f4f9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>Antipolis · 小车遥控</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#e0e5ef;color:#16203a;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;background:transparent;border-radius:14px;font-weight:600;min-height:42px;touch-action:manipulation}
+button:active{transform:scale(.96)}button:disabled{opacity:.35;pointer-events:none}button:focus-visible{outline:3px solid #99beff}svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;max-width:980px;min-height:570px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:#f1f4f9;padding-top:env(safe-area-inset-top);position:relative}
+header,.row,.logo,nav,.tools,.pair{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{padding:16px 21px 14px;gap:10px}
+.logo{font:italic 900 27px/1 Arial,sans-serif;letter-spacing:-1.5px;gap:8px}
+.logo svg{color:#2857ea;width:35px;height:35px;stroke-width:3.6}
+#ble{padding:0 12px 0 10px;background:#fff;box-shadow:0 1px 4px #12306e10;font-size:13px;min-height:38px;border-radius:24px}
+#ble svg{color:#2857ea;width:18px}
+nav{margin:0 20px;padding:4px;background:#e1e6ef;border-radius:16px}
+nav button{flex:1;min-height:38px;color:#64728d;font-size:14px;border-radius:12px}
+nav button[aria-pressed=true]{background:#fff;color:#193061;box-shadow:0 2px 5px #172e6214}
+nav svg{width:18px}
+main{position:relative;flex:1;min-height:180px;overflow:hidden;margin:12px 0 0;background-image:radial-gradient(#bac6db 1px,transparent 1.2px);background-size:20px 20px}
+canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.tools{position:absolute;left:16px;top:8px;right:16px;justify-content:space-between;pointer-events:none}
+.tools button,.pair{pointer-events:auto}
+.tools button{background:#fff;padding:0 12px;font-size:13px}
+.tools .pair button{background:none;width:43px}
+.pair,.tools>button{background:white;box-shadow:0 2px 10px #203a6710;border:1px solid #dde4ef;border-radius:14px}
+.pair i{height:18px;border-left:1px solid #dee4ee}
+#hint{position:absolute;bottom:12px;width:100%;text-align:center;font-size:12px;font-weight:500;color:#536480;pointer-events:none}
+#hint span{display:inline-block;background:#f1f4f9e8;padding:5px 9px;border-radius:10px}
+footer{position:relative;background:#fff;padding:18px 21px max(20px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -4px 24px #2944680a}
+h2{margin:0;font-size:20px;letter-spacing:-.5px}small,p{color:#63718a;font-size:13px;line-height:1.65}
+#save{color:#2153dc;padding:0 3px;font-size:14px}
+#save svg{width:18px}
+.speed{gap:16px;padding:12px 0 19px;font-size:14px;font-weight:500}
+output{width:42px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:50px;accent-color:#2659ea;cursor:pointer;margin:0;height:26px}
+#run{gap:10px}#run button{height:54px}
+.primary{background:#2758e8;color:white;flex:1;font-size:16px;box-shadow:0 4px 12px #365dd52e}
+#reset{width:54px;background:#eef2f8}
+dialog{border:none;border-radius:24px;color:inherit;padding:21px;width:min(92vw,430px);max-height:85vh;box-shadow:0 10px 65px #0a132839}
+dialog::backdrop{background:#15214460;backdrop-filter:blur(4px)}
+dialog .row{gap:10px}dialog input{width:100%;border:1px solid #c6d0df;padding:13px;border-radius:12px;margin:12px 0}
+dialog .primary{width:100%;margin-top:12px}
+.list{display:flex;flex-direction:column;margin:10px 0}
+.list .row{border-top:1px solid #e8ecf5;padding:4px 0}
+.list button:first-child{flex:1;justify-content:flex-start;overflow-wrap:anywhere;text-align:left}
+.list svg{color:#2857ea}textarea{width:100%;height:170px;border:1px solid #d5dbe6;border-radius:12px;padding:10px;resize:none;font:13px monospace}
+@media(min-width:700px){#app{max-height:900px;display:grid;grid-template-columns:minmax(0,1fr) 312px;grid-template-rows:78px auto 1fr}header{grid-column:1/-1}main{grid-column:1;grid-row:2/4;margin:0 0 14px 14px;min-height:0}nav{grid-column:2;margin:0 16px}footer{margin:14px 16px auto;padding:18px;border-radius:24px}}
+@media(max-height:690px){header{padding-block:7px}footer{padding-block:10px}.speed{padding-block:5px}#run button{height:46px}}
+@media(orientation:landscape) and (max-height:560px){#app{min-height:320px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:54px auto 1fr;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}header{grid-column:1/-1}main{grid-column:1;grid-row:2/4;margin:0}nav{margin:0 14px}footer{margin:6px 8px;padding-inline:13px;border-radius:18px}#hint{bottom:0}}
+#rotate{display:none}
+#app.driving{display:grid;min-height:0;grid-template:58px 1fr / 1fr;isolation:isolate;padding:env(safe-area-inset-top) env(safe-area-inset-right) max(10px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.driving header,.driving nav{grid-area:1/1}
+.driving nav{justify-self:center;width:258px;margin:0;align-self:center}
+.driving main,.driving #manual{grid-area:2/1;min-height:0;margin:0}
+.driving main{margin:0 auto;width:48%;height:100%;border-radius:28px;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.driving #hint{top:3px;bottom:auto}
+#manual{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,48px);touch-action:none;-webkit-touch-callout:none}
+.axis{display:flex;gap:6px;padding:7px;background:#dfe6f2;border-radius:100px;box-shadow:inset 0 2px 5px #18397018;--key:clamp(62px,min(10.6vw,23dvh),106px)}
+#throttle{order:-1;flex-direction:column}
+.axis button{width:var(--key);height:var(--key);border-radius:50%;background:white;color:#2453d9;box-shadow:0 3px 6px #21396625,0 1px 1px #21396620;touch-action:none}
+.axis svg{width:45%;height:45%;stroke-width:2.6}
+.axis button.down{background:#2659ea;color:white;transform:scale(.94);box-shadow:inset 0 3px 8px #0e317d40}
+#actions{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px}
+#gear,#stop{height:54px;touch-action:manipulation}
+#gear{width:54px;border-radius:50%;background:white;color:#2153dc;flex-direction:column;gap:1px;font-size:11px;box-shadow:0 2px 6px #21396620}
+#gear:active{background:#d8e5ff}
+#stop{background:#d9362c;color:white;border-radius:30px;width:110px;font-size:16px;box-shadow:0 3px 7px #a0202020}
+#stop svg{width:15px;fill:currentColor}
+@media(orientation:landscape) and (max-height:560px){
+ #app:not(.driving){min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+ .driving header{padding:6px 14px}
+ .driving .logo{font-size:22px}
+ .driving .logo svg{width:28px}
+ .driving nav{width:230px}
+}
+@media(orientation:portrait){
+ #app.driving{display:flex;flex-direction:column}
+ .driving nav{width:calc(100% - 40px)}
+ .driving main,.driving #manual{display:none}
+ .driving #rotate{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:16px}
+ #rotate svg{width:76px;height:76px;color:#2659ea;stroke-width:1.2}
+ #rotate p{margin:0}
+}
+#ble.live{background:#103c34;color:white}
+#ble.live svg{color:#8df3ce}
+#road{background:#17335e;color:white;padding-inline:13px;min-height:46px}
+#road.running{background:#ca302c}
+#notice{position:absolute;top:calc(env(safe-area-inset-top) + 119px);left:50%;transform:translateX(-50%);z-index:3;background:#172948;color:white;padding:10px 16px;border-radius:16px;font-size:13px;width:max-content;max-width:85%;pointer-events:none}
+.driving #notice{top:62px}
+#holdRun{touch-action:none;-webkit-touch-callout:none;min-height:56px}
+#holdRun.held{background:#ca302c}
+#panel label{font-size:13px;color:#425777}
+#panel .inputs{display:flex;gap:12px}
+#panel .inputs input{margin:4px 0}
+#panel .inputs label{flex:1;min-width:0}
+#suggest{align-self:end;margin-bottom:4px;background:#e8efff;color:#224fcf;padding:0 12px;min-height:46px}
+#planNote.warn{color:#a94210}
+#preview{width:100%;display:block;height:clamp(100px,22dvh,200px);margin:8px auto;background:#f4f7fc;border-radius:14px}
+#preview path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#planNote{margin:6px 0;font-size:12px}
+@media(orientation:landscape) and (max-height:560px){
+ dialog:has(#holdRun){width:min(94vw,620px);max-height:94dvh;padding:14px 20px}
+ #routeControls{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
+ #preview{grid-column:1;grid-row:1/3;height:120px}
+ #routeControls .inputs,#planNote{grid-column:2}
+ #holdRun{grid-column:1/-1;margin-top:5px}
+}
+nav button{white-space:nowrap;padding:0 4px;gap:4px}
+.driving nav{width:min(330px,43vw)}
+@media(max-width:780px){nav button{font-size:13px}nav svg{display:none}.driving header{padding-inline:9px}.driving .logo{font-size:18px;gap:3px}.driving #ble{font-size:11px;padding:0 6px}}
+@media(max-width:610px) and (orientation:landscape){.driving .logo{font-size:0}.driving nav{width:47vw}.driving #ble svg{display:none}}
+#songList{display:flex;background:#edf1f8;border-radius:16px;padding:4px;margin-top:12px}
+#songList button{flex:1;flex-direction:column;gap:0;padding:7px 1px;color:#56637b}
+#songList [aria-pressed=true]{background:white;color:#2057ed;box-shadow:0 1px 5px #223f6a20}
+#songList button:disabled{opacity:.72}
+#songList [aria-pressed=true]:disabled{opacity:1}
+#songList small{font-size:12px;font-weight:500;color:inherit}
+#lanes{background:#f3f6fb;padding:12px 14px 9px;border-radius:16px}
+#choreo{width:100%;height:clamp(135px,29dvh,275px);display:block;position:static}
+#lanes .legend{display:flex;justify-content:space-between;gap:8px}
+.lane{display:flex;align-items:center;gap:6px;color:#225ae5;font-size:13px;font-variant-numeric:tabular-nums}
+.lane:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.lane:last-child{color:#c44d0b}
+.lane span{font-size:12px;font-weight:500}
+#duoTime{font-variant-numeric:tabular-nums}
+@media(orientation:landscape) and (max-height:560px){#choreo{height:clamp(78px,31dvh,158px)}}
+@media(max-width:355px){#lanes{padding:8px}#panel:has(#duoStage){padding:14px}.lane{gap:3px}}
+#bar{width:100%;height:5px;accent-color:#2758e8}
+#duoActions button{margin:0;min-height:54px}
+#rehearse{background:#ebf0fa;color:#1a44af;width:28%}
+#duoHold{touch-action:none;-webkit-touch-callout:none}
+#duoHold.held{background:#cc312d}
+.slot{padding:12px 0;border-bottom:1px solid #dfe4ef}
+@media(orientation:landscape) and (max-height:560px){
+ dialog:has(#duoStage){width:min(94vw,680px);max-height:96dvh;padding:10px 18px}
+ #duoStage{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:center}
+ #songList,#duoStage p{margin:0}
+ #lanes{grid-area:1/2/4/3;padding:8px}
+ #duoActions{grid-column:1/-1}
+}
+html,body,#app,dialog,#content,input{touch-action:manipulation}
+input,#panel input{font-size:16px;user-select:text;-webkit-user-select:text}
+#app{min-height:0}
+#close,#reset,.list button:last-child{min-width:44px}
+#close{background:#eff3fa;color:#536480;border-radius:50%}
+footer .row>div{min-width:0}
+#save,#ble{flex-shrink:0}
+.fresh{color:#2453d9;background:#edf3ff;width:100%;margin-top:10px}
+#redo svg{transform:scaleX(-1)}
+#name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#meta{font-variant-numeric:tabular-nums}
+#stop{width:124px;touch-action:none;position:relative;overflow:hidden}
+#stop.locked{background:#172948}
+#stop.unlocking:after{content:'';position:absolute;bottom:0;height:6px;background:#64d7ff;left:0;animation:unlock .85s linear forwards}
+@keyframes unlock{from{width:0}to{width:100%}}
+#content .list button:first-child{min-height:48px}
+#content .list button:last-child:not(:first-child){color:#b63129;font-size:13px}
+#content .list button:last-child svg{color:#627591;width:18px}
+#panel{overscroll-behavior:contain;scroll-padding:14px}
+#panel>.row{position:sticky;top:-1px;background:white;z-index:1}
+#panel .inputs input{padding:10px 8px;min-height:46px}
+#run button,#duoActions button,#holdRun{white-space:nowrap}
+#holdRun:active,#duoHold:active,.axis button:active,#stop:active{transform:none}
+#holdRun.held,#duoHold.held{transform:none}
+#road{font-size:14px}
+#run{gap:7px}
+#go{min-width:0}
+#choreo{touch-action:pan-y}
+#content p{margin:10px 0}
+@media(max-width:375px),(min-width:700px){
+ #run{gap:6px}#run #reset{width:44px}#go{font-size:14px;gap:4px}#road{padding-inline:8px}
+ .logo{font-size:22px;gap:5px}.logo svg{width:30px;height:30px}
+}
+@media(max-width:350px){header{padding-inline:12px}#ble{font-size:12px;padding-inline:7px}footer{padding-inline:14px}#panel{padding:15px}}
+@media(orientation:landscape) and (max-height:560px){
+ #panel:has(#duoStage),#panel:has(#holdRun){width:min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 14px),680px);max-height:calc(100dvh - env(safe-area-inset-bottom) - 8px)}
+ #panel #duoStage p,#panel #planNote{margin:0;font-size:12px;line-height:1.4}
+ #panel #duoActions button,#panel #holdRun{min-height:46px}
+ #app:not(.driving) nav{grid-column:2}
+ #run #reset{width:44px}
+ #go{font-size:14px}
+ #road{padding-inline:8px}
+ .driving #notice{top:55px}
+}
+@media(orientation:landscape) and (max-width:680px){
+ #actions{gap:7px;left:46%}#stop{font-size:14px;width:105px}
+ .tools{inset:5px 6px auto}.tools .pair button{width:37px}
+ .tools button{padding-inline:7px}
+ #hint{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+nav button{font-size:13px}
+nav svg{width:16px}
+@media(max-width:960px){nav svg{display:none}}
+#duo{width:100%;padding:0 12px;background:#e9effe;color:#224fcf;margin-bottom:12px}
+#duo small{margin-left:auto;font-size:12px;color:#49658e}
+#record{position:absolute;left:50%;transform:translateX(-50%);top:32px;gap:7px;pointer-events:auto;padding:0 16px;background:white;color:#253453;min-height:36px;border-radius:22px;font-size:13px;box-shadow:0 2px 6px #10387512;font-variant-numeric:tabular-nums}
+#record:before{content:'';background:#ea3e3e;width:11px;height:11px;border-radius:10px}
+#record.taking{color:white;background:#d9362c}
+#record.taking:before{border-radius:2px;background:white}
+.studioTop button,.sheet #tryClip{background:#edf2ff;color:#214fcf;padding-inline:14px}
+.studioTop{margin:9px 0}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clips button{background:#f3f6fc;position:relative;display:grid;grid-template-rows:74px auto auto;gap:0;min-width:0;padding:10px 5px}
+.clips canvas,.stage{position:static;touch-action:pan-y;cursor:auto;display:block}
+.clips canvas{height:70px;width:110px}
+.clips strong{font-size:15px;word-break:break-all}
+.clips small{font-size:12px;font-weight:400}
+.choices{display:flex;background:#edf1f8;border-radius:14px;padding:4px}
+.choices button{flex:1;font-size:14px;padding:0 2px;color:#526589}
+.choices [aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #203a671a;color:#2659ea;border-radius:10px}
+.sheet .stage{height:clamp(130px,28dvh,260px);background:radial-gradient(#bfcee5 .8px,transparent 1px) 0 0/18px 18px,#f4f7fc;border-radius:18px}
+.sheet .stage+.row{padding:11px 2px;font-size:14px}
+.sheet #clipHold{margin:0;min-height:50px;touch-action:none;-webkit-touch-callout:none}
+.sheet #clipHold:active{transform:none}
+.sheet #tryClip{min-height:50px}
+#heading{overflow-wrap:anywhere}
+.calCar button,.calFoot button{color:#2453d9;font-size:14px}
+.calFoot button:last-child{background:#edf2ff;padding:0 18px}
+.calWork{text-align:center}
+.calClock{font-size:32px;font-weight:700;line-height:1.5;color:#17335e;font-variant-numeric:tabular-nums;margin-top:14px}
+.calStats{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px}
+.calStats span{flex:1;border-radius:12px;background:#f1f4f9;line-height:40px;color:#74829c;font-variant-numeric:tabular-nums;font-size:14px}
+.calStats .taken{background:#e4f7f1;color:#087054;font-weight:600}
+#panel #distance{margin:0;width:126px;text-align:center}
+#panel #measure{min-height:56px;touch-action:none;transform:none;-webkit-touch-callout:none;margin-top:2px}
+#measure.testing{background:#ca302c}
+#panel .calNote{min-height:22px;font-size:12px}
+#panel .calibrate .choices button{font-size:13px}
+@media(orientation:landscape) and (max-height:560px){
+ #panel:has(.calibrate){width:min(92vw,650px);padding:12px 18px;max-height:94dvh}
+ .calibrate{display:grid;grid-template-columns:1fr 1.15fr;gap:6px 16px;align-items:center}
+ .calWork{grid-area:1/2/4/3}
+ .calClock{margin:0;font-size:25px}
+ #panel .calWork p{margin:5px 0;line-height:1.35}
+ #panel #measure{min-height:45px}
+}
+.steps select{font:inherit;border:0;border-radius:9px;background:#edf2ff;color:#2253ce;padding:9px}
+#panel .steps input{width:78px;padding:8px;margin:4px 0}
+.steps button{font-size:20px}
+@media(orientation:landscape) and (max-height:560px){
+ #panel:has(.sheet),#panel:has(.clips){width:min(94vw,680px);padding:12px 18px;max-height:93dvh}
+ .sheet{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:4px 14px}
+ .sheet .stage{grid-column:1;grid-row:1/4;height:150px}
+ .sheet .stage+.row{grid-column:1;grid-row:4}
+ .sheet .studioTop,#panel .sheet p{margin:0}
+ .sheet p{line-height:1.35;font-size:12px}
+ .clips{grid-template-columns:repeat(3,1fr)}
+ .sheet button{min-height:36px}
+ .studioTop button{padding-inline:8px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:345px){#record{top:26px;min-height:30px}.sheet .stage{height:128px}}
+</style></head>
+<body><div id="app">
+<header><div class="logo"><svg viewBox="0 0 1024 1024" style="stroke:none"><rect width="1024" height="1024" rx="232" fill="#06b6eb"/><path fill="white" d="M122 790 507 220H660L877 790H708L565 397 313 790Z"/><path fill="white" d="M451 671 521 562H766L806 671Z"/><path fill="white" d="M153 527 213 437H295L235 527ZM223 414 261 357H343L305 414Z"/></svg>Antipolis</div><button id="ble" data-icon="bluetooth">连接小车</button></header>
+<div id="notice" hidden role="status"></div>
+<nav><button id="route" data-icon="path" aria-pressed="true">画路线</button><button id="drive" data-icon="wheel" aria-pressed="false">遥控</button><button id="garage" data-icon="garage" aria-haspopup="dialog">车库</button></nav>
+<main><canvas id="map" aria-label="路线画板，点击设置途经点或拖动画线"></canvas>
+<div class="tools"><button id="library" data-icon="folder">路线库</button><div class="pair"><button id="undo" aria-label="撤销" data-icon="undo"></button><button id="redo" aria-label="重做" data-icon="undo"></button><i></i><button id="clear" aria-label="清空路线" data-icon="trash"></button></div></div>
+<div id="hint"><span></span></div></main>
+<footer><div class="row"><div><h2 id="name">回旋赛道</h2><small id="meta"></small></div><button id="save" data-icon="save">保存</button></div>
+<div class="row speed"><label for="speed">模拟速度</label><input type="range" id="speed" min="10" max="100" value="50" step="5"><output id="pct">50%</output></div>
+<div id="run" class="row"><button id="reset" data-icon="reset" aria-label="回到起点"></button><button id="go" class="primary"></button><button id="road" hidden>实车路线</button></div>
+</footer>
+<div id="manual" hidden>
+ <button id="record">录制</button>
+ <div class="axis" id="steering" role="group" aria-label="转向">
+  <button data-key="ArrowLeft" data-icon="left" aria-label="左转"></button>
+  <button data-key="ArrowRight" data-icon="right" aria-label="右转"></button>
+ </div>
+ <div id="actions"><button id="gear" data-icon="gear" aria-label="模拟换档">换档</button><button id="stop" data-icon="stop">停车锁定</button></div>
+ <div class="axis" id="throttle" role="group" aria-label="行驶">
+  <button data-key="ArrowUp" data-icon="up" aria-label="前进"></button>
+  <button data-key="ArrowDown" data-icon="down" aria-label="后退"></button>
+ </div>
+</div>
+<div id="rotate" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="19" width="38" height="23" rx="5"/><path d="M10 28v5M15 5a17 17 0 0 1 18 9m-6-1 6 1 1-6"/></svg><h2>横过来，双手遥控</h2><p>左手控制前进和后退，右手转向。</p></div>
+</div>
+<dialog id="panel"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div><div id="content"></div></dialog>
+<script>
+const $=s=>document.getElementById(s),icons={
+ garage:'M3 21V8l9-5 9 5v13M6 21V11h12v10M7 15h10M7 19h10',
+ duet:'M2 6h8v12H2zM14 6h8v12h-8zM4 10h4m8 0h4M4 15h4m8 0h4',
+ bluetooth:'M5 6l13 12-6 4V2l6 4L5 18',
+ gear:'M20 9a8.5 8.5 0 1 0 0 6M20 4v5h-5M8 13l3-3 3 3',
+ path:'M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ wheel:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 11q10-5 20 0M12 15v7M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ undo:'M9 4 3 10l6 6M4 10h10q7 0 7 10',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ folder:'M3 6V4h7l3 3h8v13H3V6M3 10h18',
+ save:'M5 3h14v18l-7-5-7 5Z',
+ reset:'M3 11a9 9 0 1 1 2 7M3 5v6h6',
+ play:'M6 3 20 12 6 21Z',pause:'M8 5v14m8-14v14',
+ left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',stop:'M4 4h16v16H4Z',
+ close:'M6 6l12 12M6 18 18 6'}
+function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+const canvas=$('map'),ctx=canvas.getContext('2d'),panel=$('panel'),box=$('content')
+const sample=[[52,300],[52,161],[112,65],[227,65],[304,130],[260,209],[150,209],[99,264],[160,356],[260,356]]
+// Opposite circular arcs connected by their two internal common tangents.
+function eight(){
+ const r=82,d=100,a=Math.asin(r/d),center=[180,204]
+ const arc=Array.from({length:25},(_,i)=>{
+  const t=a-(Math.PI+2*a)*i/24
+  return [180+r*Math.cos(t),204-d+r*Math.sin(t)]
+ })
+ return [center,...arc,center.slice(),...arc.map(([x,y])=>[x,408-y]),center.slice()]
+}
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
+const zigzag=[[35,92],[108,315],[180,94],[253,315],[325,92]]
+const tee=[[45,85],[315,85],[180,85],[180,330]]
+function project(p,a,b){
+ const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1
+ const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(l*l),0,1)
+ return [a[0]+dx*t,a[1]+dy*t]
+}
+// Look for a retraced straight segment followed by a branch, independent of orientation.
+function fork(ps){
+ if(ps.length!==4)return null
+ const [a,b,p,c]=ps,j=project(p,a,b),L=dist(a,b),J=dist(a,j),H=dist(j,c)
+ if(dist(p,j)>Math.min(18,L*.09)||Math.min(J,L-J)<24||H<40)return null
+ const yaw=Math.atan2(b[1]-a[1],b[0]-a[0]),turn=Math.atan2(c[1]-j[1],c[0]-j[0])-yaw
+ const angle=Math.acos(clamp(Math.cos(turn),-1,1))
+ if(angle<Math.PI*.30||angle>Math.PI*.70)return null
+ return {a,b,j,c,L,J,H,yaw,angle,sign:Math.sign(Math.sin(turn))}
+}
+function drawnFork(before,stroke){
+ const line=ps=>ps.length>=2&&ps.every(p=>dist(p,project(p,ps[0],ps.at(-1)))<=Math.min(14,dist(ps[0],ps.at(-1))*.09))
+ if(before.length && (!line(before)||!line(stroke)))return null
+ const candidate=before.length?[before[0],before.at(-1),stroke[0],stroke.at(-1)]:simplify(stroke,12)
+ const f=fork(candidate)||(before.length?fork([candidate[0],candidate[1],candidate[3],candidate[2]]):null)
+ return f?[f.a,f.b,f.j,f.c]:null
+}
+// Rejoin the last stroke along existing ink instead of inventing a diagonal.
+function joinInk(before,stroke){
+ if(!before.length)return stroke
+ if(stroke.length<2)return before.concat(stroke)
+ const start=stroke[0]
+ if(dist(before.at(-1),start)<19)return before.concat(stroke.slice(1))
+ let best=13,cut=null
+ for(let i=before.length-1;i>0;i--){
+  const p=project(start,before[i-1],before[i]),gap=dist(start,p)
+  if(gap<best){best=gap;cut={p,i}}
+ }
+ if(!cut)return before.concat(stroke)
+ const retrace=before.slice(cut.i,-1).reverse()
+ const result=before.slice()
+ for(const p of retrace.concat([cut.p],stroke.slice(1))){
+  if(dist(result.at(-1),p)>2)result.push(p)
+ }
+ return result.length>500?null:result
+}
+let branch=null,practice=null,sharp=false
+let path=sample.slice(),historyList=[],redoList=[],routeName='回旋赛道',manual=false,playing=false,progress=0
+let car=[180,210,-Math.PI/2],trace=[],gesture=null
+const keys=new Set(),touches=new Map(),portrait=matchMedia('(orientation:portrait)')
+let locked=false,unlockTimer=0
+const canDrive=()=>!locked&&manual&&!portrait.matches&&!panel.open&&!document.hidden
+// Illustrative speeds only. Never persist these or use them to infer a BLE gear.
+const previewQuarter=1.1
+let demoSpeed=65,manualQuarter=previewQuarter
+function savedTurn(id=vehicleId){
+ try{
+  const q=Number(localStorage.getItem('antipolis.turn.'+id))
+  if(q>=.3&&q<=4)return q
+ }catch{}
+ return null
+}
+let resumePlan=false
+let session='',vehicleId='',ticker=0,auto=null,noticeTimer=0,paired=false,show=null
+function notice(message){
+ clearTimeout(noticeTimer);$('notice').textContent=message;$('notice').hidden=false
+ noticeTimer=setTimeout(()=>$('notice').hidden=true,3600)
+}
+function syncGear(){
+ $('record').disabled=locked
+ $('gear').disabled=!!recording||locked||touches.size!==0||keys.size!==0
+ for(const b of controls)b.disabled=locked
+}
+$('gear').onclick=()=>{
+ if(!canDrive()||touches.size||keys.size||vehicleId==='Amber')return
+ if(session){send('gear');notice('已请求换档 · 转弯时间需重新测量')
+  try{localStorage.removeItem('antipolis.turn.'+vehicleId);localStorage.removeItem('antipolis.setup.'+vehicleId);localStorage.removeItem('antipolis.trials.'+vehicleId)}catch{}
+  manualQuarter=previewQuarter
+ }
+ else demoSpeed=demoSpeed===65?110:demoSpeed===110?155:65
+ if(!session)notice('模拟速度 · '+({65:'慢',110:'中',155:'快'})[demoSpeed])
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  $('gear').querySelector('svg').animate([{transform:'rotate(-120deg)'},{transform:'rotate(0deg)'}],{duration:260,easing:'ease-out'})
+}
+let W,H,S,X,Y,runPath=[],anchors=[],length=0,frame,last=0
+let saved=[]
+try{saved=JSON.parse(localStorage.antipolis||localStorage.pitlane||'[]').filter(r=>typeof r.name==='string'&&Array.isArray(r.path)&&r.path.length<=500&&r.path.every(p=>p.length===2&&p.every(Number.isFinite)))}catch{}
+function storeRoutes(next){
+ try{localStorage.antipolis=JSON.stringify(next);saved=next;return true}
+ catch{box.append(node('p','设备存储不可用，请检查剩余空间。'));return false}
+}
+function fit(){
+ W=canvas.clientWidth;H=canvas.clientHeight
+ if(!W||H<=96){S=0;return}
+ const d=devicePixelRatio||1
+ canvas.width=W*d;canvas.height=H*d
+ S=Math.min((W-6)/360,(H-82)/408);X=(W-360*S)/2;Y=54+(H-82-408*S)/2
+ if(manual){S=Math.min(W*.76/360,(H-96)/408);X=(W-360*S)/2;Y=32+(H-96-408*S)/2}
+ draw()
+}
+function compute(){
+ runPath=[];anchors=path.slice();length=0
+ function add(p){if(runPath.length)length+=dist(p,runPath.at(-1));runPath.push([...p,length])}
+ branch=fork(path);practice=null;sharp=false
+ if(branch){
+  for(const p of [branch.a,branch.b,branch.j,branch.c])add(p)
+  anchors[2]=branch.j
+  if(!gesture)practice=recommend(savedTurn()||previewQuarter)
+  if(!runnable(practice))practice=null
+  update();draw();return
+ }
+ const bends=cutsFor(path)
+ sharp=bends.some(c=>c.angle>1.81)||bends.filter(c=>c.angle>1.58).length>=3
+ // Very close parallel arms can form a U even with no individual sharp point.
+ if(!sharp&&path.length>=4){
+  const span=path.reduce((s,p,i)=>i?s+dist(p,path[i-1]):0,0)
+  for(let i=1;i+2<path.length;i++){
+   const [a,b,c,d]=path.slice(i-1,i+3),u=dist(a,b),v=dist(c,d)
+   if(Math.min(u,v)>span*.085&&dist(b,c)<Math.min(u,v)*.40&&
+     (b[0]-a[0])*(d[0]-c[0])+(b[1]-a[1])*(d[1]-c[1])<-.84*u*v){
+    sharp=true;break
+   }
+  }
+ }
+ if(sharp){
+  path.forEach(add)
+  if(!gesture&&length>=20)practice=recommend(savedTurn()||previewQuarter)
+  if(!runnable(practice))practice=null
+  update();draw();return
+ }
+ if(path.length)add(path[0])
+ for(let i=1;i<path.length-1;i++){
+  let a=path[i-1],b=path[i],c=path[i+1]
+  const offset=p=>p.map((v,k)=>b[k]+(v-b[k])*Math.min(.42,46/Math.max(.001,dist(p,b))))
+  const l=offset(a),r=offset(c)
+  for(let j=0;j<=12;j++){
+   const t=j/12,u=1-t
+   add(b.map((v,k)=>u*u*l[k]+2*u*t*v+t*t*r[k]))
+   if(j===6)anchors[i]=runPath.at(-1).slice(0,2)
+  }
+ }
+ if(path.length>1)add(path.at(-1))
+ update();draw()
+}
+function update(){
+ $('name').textContent=routeName
+ $('meta').textContent=path.length+' 个控制点 · '+(length/(+$('speed').value*1.9)).toFixed(1)+' 秒模拟'
+ $('pct').textContent=$('speed').value+'%'
+ $('go').innerHTML=icon(playing?'pause':'play')+(playing?'暂停模拟':progress>0&&progress<length?'继续模拟':'模拟行驶')
+ if(practice)$('meta').textContent=(hasReverse(practice)?'含倒车':'前进')+' · '+(practice.ms/1000*50/+$('speed').value).toFixed(1)+' 秒模拟'
+ else if(branch||sharp)$('meta').textContent='转弯空间不足'
+ else if(!path.length)$('meta').textContent='也可以从路线库开始'
+ $('reset').disabled=!playing&&!progress
+ $('go').disabled=length<1||!!(branch||sharp)&&!practice;$('save').disabled=length<1
+ $('road').disabled=length<20
+ $('road').hidden=manual
+ $('road').textContent=session?'实车路线':'看规划'
+ $('redo').disabled=!redoList.length
+ $('undo').disabled=!historyList.length;$('clear').disabled=!path.length
+ if(gesture)for(const id of ['go','reset','save','road','undo','redo','clear'])$(id).disabled=true
+ $('hint').firstChild.textContent=locked?'遥控已锁定 · 长按下方按钮解锁':manual?(session?'实车遥控 · 轨迹仅为估计':'模拟模式 · 未连接实车'):playing?'仅模拟 · 不驱动小车':!path.length?'点按加点，或直接画线':branch?(practice?'前进 → 倒车 → 转入支线':'请拉长横线或支线，留出转弯空间'):sharp?(practice?(hasReverse(practice)?'橙色箭头表示倒车方向':'按画线顺序行驶'):'请减少急弯，或分段画'):path.length===2?'再从线中间画一笔，可规划折返':'拖动圆点调整 · 从终点续画'
+}
+function stroke(points,color,w,dash=[]){
+ if(!points.length)return
+ ctx.beginPath()
+ points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
+ ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+}
+function dot(p,r,fill,outline,w=2){
+ ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill()
+ if(outline){ctx.strokeStyle=outline;ctx.lineWidth=w;ctx.stroke()}
+}
+function vehicle([x,y,a]){
+ ctx.save();ctx.translate(x,y);ctx.rotate(a)
+ if(manual){const scale=clamp(1.15/S,1,2.3);ctx.scale(scale,scale)}
+ const shape=(x,y,w,h,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+ ctx.shadowColor='#15285350';ctx.shadowBlur=9;ctx.shadowOffsetY=4
+ shape(-20,-11,40,22,7,'#1a2438');ctx.shadowColor='transparent'
+ for(let i of [-15,7])for(let j of [-13,9])shape(i,j,9,4,1.5,'#172030')
+ shape(-19,-11,39,22,6,'#ff612c');shape(-13,-10,27,20,5,'#ff854a')
+ shape(-11,-9,21,18,4,'#122754');shape(-8,-8,11,16,3,'#ff6d33')
+ shape(4,-7,4,14,2,'#607ea4');shape(-20,-12,4,24,1,'#1a2a44')
+ for(const j of [-8,4])shape(16,j,3,4,1,'#fff')
+ shape(-6,-2,5,4,1,'#fff');ctx.restore()
+}
+function draw(){
+ if(!S)return
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+ ctx.clearRect(0,0,W,H);ctx.translate(X,Y);ctx.scale(S,S)
+ ctx.lineJoin=ctx.lineCap='round'
+ if(manual){stroke(trace,'#4875e8',3,[4,7]);vehicle(car);return}
+ if(!path.length)return
+ stroke(runPath,'#d5dff7',24);stroke(runPath,'#fff',20);stroke(runPath,'#3865ec',14);stroke(runPath,'#cbd9ff',1.6,[5,7])
+ if(!practice&&!playing&&!progress&&!gesture)for(const i of handles())dot(anchors[i],4.7/S,'#fff','#305beb',1.8/S)
+ if(path.length>1){
+  let [x,y]=path.at(-1)
+  dot([x,y],10,'#fff','#213057',3)
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if((i+j)%2) {ctx.fillStyle='#172345';ctx.fillRect(x-6+i*3,y-6+j*3,3,3)}
+ }
+ if(practice){
+  const i=Math.min(practice.masks.length,Math.floor(progress/length*practice.masks.length))
+  stroke(practice.points,'#e85c16',3,[6,6])
+  if(!progress&&!gesture){
+   for(const k of handles())dot(anchors[k],4.7/S,'#fff','#305beb',1.8/S)
+   for(const [x,y,h] of reverseMarks(practice)){
+    ctx.save();ctx.translate(x,y);ctx.rotate(h);ctx.scale(1/S,1/S)
+    stroke([[4,-5],[-2,0],[4,5]],'#fff',5)
+    stroke([[4,-5],[-2,0],[4,5]],'#c44609',2.5)
+    ctx.restore()
+   }
+  }
+  if(progress)stroke(practice.points.slice(0,i+1),'#00a584',6)
+  vehicle([...practice.points[i],practice.angles[i]])
+  return
+ }
+ let j=runPath.findIndex(p=>p[2]>=progress&&p[2]>0)
+ if(j<1){vehicle([...path[0],-Math.PI/2]);return}
+ let a=runPath[j-1],b=runPath[j],f=(progress-a[2])/(b[2]-a[2])
+ let v=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]
+ if(progress)stroke([...runPath.slice(0,j),v],'#00a584',7)
+ vehicle(v)
+}
+function point(e){
+ let r=canvas.getBoundingClientRect()
+ return [clamp((e.clientX-r.left-X)/S,22,338),clamp((e.clientY-r.top-Y)/S,22,386)]
+}
+function handles(){
+ const visible=[],ends=[path[0],path.at(-1)]
+ for(let i=1;i<path.length-1;i++){
+  if(ends.every(p=>dist(p,anchors[i])*S>=30)&&visible.every(j=>dist(anchors[j],anchors[i])*S>=35))visible.push(i)
+ }
+ return visible
+}
+// Reduce a single hand-drawn stroke without changing the preceding taps.
+function simplify(points,tolerance){
+ if(points.length<3)return points
+ const [a,b]=[points[0],points.at(-1)],dx=b[0]-a[0],dy=b[1]-a[1]
+ let best=tolerance,cut=0
+ for(let i=1;i<points.length-1;i++){
+  const p=points[i],u=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+  const d=dist(p,[a[0]+u*dx,a[1]+u*dy])
+  if(d>best){best=d;cut=i}
+ }
+ return cut?simplify(points.slice(0,cut+1),tolerance).slice(0,-1).concat(simplify(points.slice(cut),tolerance)):[a,b]
+}
+function remember(){redoList=[];historyList.push([path.slice(),routeName]);if(historyList.length>50)historyList.shift();progress=0}
+canvas.onpointerdown=e=>{
+ if(manual||playing||gesture||e.button!==0)return
+ const p=point(e)
+ let index=-1,best=20/S
+ if(path.length)for(const i of [0,...handles(),path.length-1]){const d=dist(p,anchors[i]);if(d<best){best=d;index=i}}
+ if(index<0&&path.length>=500){notice('已达 500 个点，请分段画。');return}
+ canvas.setPointerCapture(e.pointerId);remember()
+ gesture={id:e.pointerId,index,fork:branch,down:p,time:e.timeStamp,start:path.length,offset:index<0?null:path[index].map((v,i)=>v-p[i])}
+ if(index<0)path.push(p)
+ routeName='自定义路线';compute()
+}
+canvas.onpointermove=e=>{
+ if(gesture?.id!==e.pointerId)return
+ let p=point(e)
+ if(gesture.index>=0&&gesture.index===gesture.start-1&&gesture.start>0&&
+   dist(gesture.down,p)*S>3&&e.timeStamp-gesture.time<320&&path.length<500){
+  path[gesture.index]=historyList.at(-1)[0][gesture.index]
+  gesture.index=-1
+  path.push(gesture.down)
+ }
+ if(gesture.index>=0){
+  const i=gesture.index
+  const next=p.map((v,k)=>clamp(v+gesture.offset[k],22,k?386:338))
+  path[i]=gesture.fork&&i===2?project(next,path[0],path[1]):next
+  if(gesture.fork&&i<2){
+   const {L,J}=gesture.fork
+   path[2]=path[0].map((v,k)=>v+(path[1][k]-v)*J/L)
+  }
+ }
+ else if(path.length<500&&dist(path.at(-1),p)>6)path.push(p)
+ else return
+ compute()
+}
+function cancelStroke(){
+ if(!gesture)return
+ gesture=null;[path,routeName]=historyList.pop();compute()
+}
+canvas.onpointercancel=e=>{if(gesture?.id===e.pointerId)cancelStroke()}
+canvas.onlostpointercapture=e=>{
+ if(gesture?.id!==e.pointerId)return
+ const {index,start}=gesture
+ if(index>=0&&historyList.length&&path.every((p,i)=>dist(p,historyList.at(-1)[0][i])<.1)){
+  ;[path,routeName]=historyList.pop();gesture=null;compute();return
+ }
+ gesture=null
+ if(index<0){
+  const before=path.slice(0,start),stroke=path.slice(start)
+  const recognized=drawnFork(before,stroke)
+  const joined=recognized||joinInk(before,simplify(stroke,5/Math.max(.6,S)))
+  if(!joined){[path,routeName]=historyList.pop();notice('路线过长，请分段画。')}
+  else path=joined
+  if(recognized)routeName='折返路线'
+ }
+ compute()
+}
+function animate(t){
+ frame=0
+ const dt=last?Math.min(.05,(t-last)/1000):0
+ last=t
+ const velocity=manual?demoSpeed:practice?length*1000/practice.ms*(+$('speed').value/50):+$('speed').value*1.9
+ if(manual){
+  if(!canDrive())return stop()
+  const x=+pressed('ArrowRight')-pressed('ArrowLeft'),y=+pressed('ArrowUp')-pressed('ArrowDown')
+  if(!y)return
+  const cfg=profile(vehicleId),ratio=cfg&&y<0?cfg.b/cfg.f:1
+  car[2]+=x*y*dt*Math.PI*ratio/(2*(cfg?(x<0?cfg.l:cfg.r):manualQuarter))
+  car[0]=clamp(car[0]+Math.cos(car[2])*dt*y*velocity*ratio,20,340)
+  car[1]=clamp(car[1]+Math.sin(car[2])*dt*y*velocity*ratio,20,388)
+  if(!trace.length||dist(trace.at(-1),car)>3)trace.push(car.slice())
+  if(trace.length>300)trace.shift()
+ }else if(playing){
+  progress=Math.min(length,progress+dt*velocity)
+  if(progress>=length){playing=false;update()}
+ }
+ draw()
+ if(practice&&playing){
+  const m=practice.masks[Math.floor(progress/length*practice.masks.length)]
+  $('hint').firstChild.textContent='模拟 · '+(motionName)[m]
+ }
+ if(playing||manual)frame=requestAnimationFrame(animate)
+}
+function wake(){if(!frame){last=0;frame=requestAnimationFrame(animate)}}
+function stop(){
+ if(measuring)abortMeasure()
+ cancelUnlock()
+ clearInterval(ticker);ticker=0
+ if(session)send('stop')
+ if(playingClip){const clip=playingClip;playingClip=null;clip.finish()}
+ if(recording)finishClip()
+ if(show)endShow()
+ if(auto){
+  auto=null
+  if($('holdRun')){$('holdRun').classList.remove('held');$('holdRun').textContent=$('holdRun').dataset.idle;for(const el of box.querySelectorAll('input,#suggest'))el.disabled=false}
+ }
+ cancelAnimationFrame(frame);frame=0;playing=false;keys.clear();touches.clear()
+ syncButtons();update();draw()
+}
+$('go').onclick=()=>{if(playing)return stop();if(progress>=length)progress=0;playing=true;update();wake()}
+$('speed').oninput=update
+$('reset').onclick=()=>{progress=0;stop()}
+$('clear').onclick=()=>{stop();remember();path=[];routeName='新路线';compute()}
+function restore(from,to){
+ if(!from.length||gesture)return
+ stop();progress=0;to.push([path.slice(),routeName]);[path,routeName]=from.pop();compute()
+}
+$('undo').onclick=()=>restore(historyList,redoList)
+$('redo').onclick=()=>restore(redoList,historyList)
+function mode(m){
+ if(locked||manual===m)return
+ if(gesture)cancelStroke()
+ if(paired&&m){pickSingle('遥控');return}
+ stop();gesture=null;manual=m
+ if(m)manualQuarter=savedTurn()||previewQuarter
+ $('app').classList.toggle('driving',m)
+ document.querySelector('footer').hidden=m
+ canvas.setAttribute('aria-label',m?'手动模拟轨迹':'路线画板，点击设置途经点或拖动画线')
+ send('mode',m?'manual':'route')
+ $('route').setAttribute('aria-pressed',!m);$('drive').setAttribute('aria-pressed',m)
+ $('manual').hidden=!m
+ document.querySelector('.speed').hidden=m
+ $('run').hidden=$('save').hidden=document.querySelector('.tools').hidden=m
+ canvas.style.cursor=m?'default':'crosshair';update();fit()
+}
+$('route').onclick=()=>mode(false);$('drive').onclick=()=>mode(true)
+const controls=[...document.querySelectorAll('[data-key]')]
+function pressed(key){return keys.has(key)||[...touches.values()].some(b=>b.dataset.key===key)}
+function syncButtons(){
+ for(const b of controls)b.classList.toggle('down',pressed(b.dataset.key))
+ syncGear()
+ if(!manual)return
+ const mask=(pressed('ArrowUp')===pressed('ArrowDown')?0:pressed('ArrowUp')?1:2)|
+            (pressed('ArrowLeft')===pressed('ArrowRight')?0:pressed('ArrowLeft')?4:8)
+ recordChange(mask)
+ if(!session)return
+ clearInterval(ticker);ticker=0
+ if(!mask||!canDrive()){send('stop');return}
+ send('drive',String(mask))
+ ticker=setInterval(()=>{if(canDrive())send('drive',String(mask));else stop()},100)
+}
+function release(e){
+ if(!touches.delete(e.pointerId))return
+ syncButtons()
+}
+for(const b of controls){
+ b.onpointerdown=e=>{
+  if(!canDrive()||e.button!==0||[...touches.values()].some(other=>other.parentElement===b.parentElement))return
+  e.preventDefault();b.setPointerCapture(e.pointerId)
+  touches.set(e.pointerId,b);syncButtons();wake()
+ }
+ b.onpointermove=e=>{
+  if(touches.get(e.pointerId)!==b)return
+  const r=b.getBoundingClientRect()
+  if(e.clientX<r.left-8||e.clientX>r.right+8||e.clientY<r.top-8||e.clientY>r.bottom+8)release(e)
+ }
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=release
+}
+$('manual').oncontextmenu=e=>e.preventDefault()
+function cancelUnlock(){
+ clearTimeout(unlockTimer);unlockTimer=0;$('stop').classList.remove('unlocking')
+}
+function lockControls(on){
+ locked=on;stop()
+ $('stop').classList.toggle('locked',on)
+ $('stop').innerHTML=on?'长按解锁':icon('stop')+'停车锁定'
+ $('stop').setAttribute('aria-pressed',String(on))
+ $('garage').disabled=$('route').disabled=on
+ $('rotate').querySelector('p').textContent=on?'已锁定，请横屏后长按解锁。':'左手控制前进和后退，右手转向。'
+}
+const brake=$('stop')
+brake.onpointerdown=e=>{
+ if(e.button!==0||unlockTimer)return
+ e.preventDefault()
+ if(!locked)return lockControls(true)
+ brake.setPointerCapture(e.pointerId)
+ brake.classList.add('unlocking')
+ unlockTimer=setTimeout(()=>{if(!document.hidden&&manual&&!panel.open)lockControls(false)},850)
+}
+brake.onpointermove=e=>{
+ const r=brake.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancelUnlock()
+}
+brake.onpointerup=brake.onpointercancel=brake.onlostpointercapture=cancelUnlock
+brake.onclick=e=>{if(e.detail===0&&!locked)lockControls(true)}
+window.onblur=window.onpagehide=stop;document.onvisibilitychange=()=>{if(document.hidden)stop()}
+portrait.addEventListener('change',()=>{cancelStroke();if(manual||auto||show||playingClip||measuring)stop();fit()})
+window.addEventListener('orientationchange',()=>{if(manual||auto||show||playingClip||measuring)stop()})
+window.onkeydown=e=>{
+ if(!canDrive())return
+ if(e.key===' '||e.key==='Escape'){stop();e.preventDefault()}
+ if(e.key.startsWith('Arrow')){e.preventDefault();if(!e.repeat){keys.add(e.key);syncButtons();wake()}}
+}
+window.onkeyup=e=>{keys.delete(e.key);syncButtons()}
+function node(tag,label='',css=''){const el=document.createElement(tag);el.textContent=label;el.className=css;return el}
+function dialog(title){
+ cancelStroke();stop();$('notice').hidden=true;$('heading').textContent=title;box.replaceChildren();if(!panel.open)panel.showModal();panel.scrollTop=0
+}
+$('close').onclick=()=>panel.close()
+$('save').onclick=()=>{
+ dialog('保存路线')
+ const name=node('input'),ok=node('button','保存到本机','primary')
+ name.setAttribute('aria-label','路线名称');name.placeholder='路线名称';name.value=routeName;name.maxLength=20;box.append(name,ok);name.select()
+ name.oninput=()=>{ok.disabled=!name.value.trim();ok.textContent='保存到本机';delete ok.dataset.confirm}
+ name.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')ok.click()}
+ ok.onclick=()=>{
+  if(!name.value.trim())return name.focus()
+  const title=name.value.trim()
+  const dupe=saved.find(r=>r.name===title)
+  if(dupe&&ok.dataset.confirm!==title){ok.dataset.confirm=title;ok.textContent='替换同名路线？再次点击确认';return}
+  if(!storeRoutes([{name:title,path:path.slice()},...saved.filter(r=>r!==dupe)]))return
+  routeName=title;update();panel.close();notice('已保存到路线库')
+ }
+}
+$('library').onclick=()=>{
+ dialog('路线库')
+ const list=node('div','','list')
+ const fresh=node('button','＋ 新建空白路线','fresh')
+ fresh.onclick=()=>{if(path.length)$('clear').click();panel.close()}
+ box.append(fresh,list)
+ ;[{name:'回旋赛道',path:sample},{name:'八字绕桩',path:eight()},{name:'T 字折返',path:tee},{name:'连续折返',path:zigzag},...saved].forEach((r,i)=>{
+  let row=node('div','','row'),open=node('button',r.name)
+  open.onclick=()=>{remember();path=r.path.slice();routeName=r.name;compute();panel.close()}
+  row.append(open)
+  if(i>3){
+   const remove=node('button');remove.innerHTML=icon('trash');remove.setAttribute('aria-label','删除'+r.name)
+   remove.onclick=()=>{if(remove.textContent!=='确认删除'){remove.textContent='确认删除';return}
+    if(storeRoutes(saved.filter(item=>item!==r)))$('library').click()}
+   row.append(remove)
+  }else row.append(node('small',i>=2?'含倒车':'示例'))
+  list.append(row)
+ })
+}
+const radio=window.webkit?.messageHandlers?.radio
+function send(op,id=''){radio?.postMessage({op,id,session,time:String(Date.now()/1000)})}
+let switching=null,resumeProgram=false
+function switchCars(target,after=''){
+ if(switching||!session||locked)return
+ if(target==='both'&&manual)mode(false)
+ dialog('切换车辆')
+ switching={target,after}
+ box.append(node('p','正在确认停车…'))
+ send('switch',target)
+}
+function pickSingle(after){
+ dialog('选择小车')
+ box.append(node('p','选择要操作的车，另一辆会停车并断开。'))
+ for(const code of ['Blue','Amber']){
+  const b=node('button',code,'fresh')
+  b.onclick=()=>switchCars(code,after);box.append(b)
+ }
+}
+panel.onclose=()=>{if(panel.open)return;resumeProgram=false;if(switching){switching=null;send('cancel')}resumePlan=false;resumeClip=null;resumeTune=false;if(auto||show||playingClip||measuring)stop();if(!session)send('cancel')}
+$('ble').onclick=()=>{
+ dialog('连接小车')
+ if(session){
+  box.append(node('p',paired?'双车已连接 · Blue 和 Amber':'已连接 · '+vehicleId+(savedTurn()?'　每圈 '+(savedTurn()*4).toFixed(2)+' 秒':'')))
+  const off=node('button','停车并断开','primary')
+  off.onclick=()=>{off.disabled=true;send('disconnect')}
+  if(!locked){
+   const list=node('div','','list')
+   for(const [target,title] of [['Blue','Blue'],['Amber','Amber'],['both','双车 · Blue + Amber']]){
+    const row=node('div','','row'),b=node('button',title),current=target===(paired?'both':vehicleId)
+    b.disabled=current;b.dataset.target=target
+    b.onclick=()=>switchCars(target)
+    row.append(b,node('small',current?'当前':'切换'));list.append(row)
+   }
+   box.append(list)
+  }
+  box.append(off);return
+ }
+ if(!radio){box.append(node('p','浏览器仅供模拟。请在 Antipolis App 中连接小车。'));return}
+ box.append(node('p','先断开 HIGOGO。只连接自己的小车，首次测试请架空车轮。'))
+ const scan=node('button','查找小车','primary')
+ scan.onclick=()=>{scan.disabled=true;scan.textContent='查找中…';send('scan')}
+ const both=node('button','查找两辆车','fresh')
+ both.onclick=()=>{resumeProgram=false;dialog('连接双车');pairList('正在查找…',[],true);send('scan')}
+ box.append(scan)
+ if(!manual&&!resumeTune&&!resumePlan&&!resumeClip)box.append(both)
+}
+window.radioEvent=({message,sample,seconds,devices,ready,session:token,closed,busy,car:identity,paired:pair,ended,paused})=>{
+ if(sample){sampleReply(token,sample,seconds,message);return}
+ if(ended){
+  if(show?.live||auto||playingClip?.live)stop()
+  if(panel.open&&$('planNote'))$('planNote').textContent=message
+  else if(panel.open&&$('duoHint'))$('duoHint').textContent=message
+  else notice(message)
+  return
+ }
+ if(ready&&token&&paused){
+  session=token;stop();notice(message);return
+ }
+ const pairPanel=panel.open&&$('heading').textContent==='连接双车'
+ const connectionPanel=panel.open&&$('heading').textContent==='连接小车'
+ if(switching&&busy){box.replaceChildren(node('p',message));return}
+ if(ready||closed){
+  const requested=switching
+  switching=null
+  if(ready&&!requested&&!(pair?pairPanel:connectionPanel)){send('disconnect');return}
+  paired=!!(ready&&pair)
+  session=ready?token:''
+  vehicleId=ready?identity||'Blue':''
+  manualQuarter=savedTurn()||previewQuarter
+  $('gear').hidden=vehicleId==='Amber'
+  if(vehicleId==='Blue'||vehicleId==='Amber')lastCar=vehicleId
+  if(branch||sharp){progress=0;compute()}
+  stop()
+  $('ble').innerHTML=icon('bluetooth')
+  $('ble').append(session?'已连接 · '+vehicleId:'连接小车')
+  $('ble').classList.toggle('live',!!session)
+  $('gear').setAttribute('aria-label',session?'换档':'模拟换档')
+  if(requested){
+   if(!ready||requested.target!==(paired?'both':vehicleId)){
+    resumeClip=null;resumeTune=false;panel.close();notice(message);return
+   }
+   if(requested.after==='遥控'){panel.close();mode(true);return}
+   if(requested.after==='节目'){openDuo();return}
+   if(requested.after==='路线'){$('road').click();return}
+   if(requested.after==='标定'){tune(vehicleId);return}
+   if(!resumeClip){panel.close();notice(message);return}
+  }
+  if(closed&&$('measure'))panel.close()
+  if(ready&&!paired&&resumeTune){resumeTune=false;tune(vehicleId);return}
+  if(ready&&resumeClip&&!!resumeClip.style===paired){
+   const {clip,style}=resumeClip;resumeClip=null;openClip(clip,style);return
+  }
+  if(ready&&!paired&&resumePlan&&connectionPanel){
+   resumePlan=false;$('road').click();return
+  }
+  if(closed&&$('clipHold'))panel.close()
+  if(pairPanel&&paired&&resumeProgram)openDuo()
+  else if(connectionPanel||pairPanel||$('holdRun')||$('duoStage'))panel.close()
+  notice(message)
+  return
+ }
+ if(pairPanel){pairList(devices?.length?'核对两辆车的尾号。':message,devices,busy);return}
+ if(!connectionPanel)return
+ box.replaceChildren(node('p',message))
+ if(devices){
+  const list=node('div','','list')
+  for(const d of devices){
+   const row=node('div','','row'),open=node('button',d.name)
+   open.onclick=()=>{for(const b of box.querySelectorAll('button'))b.disabled=true;open.textContent='正在连接…';send('connect',d.id)}
+   row.append(open,node('small',d.signal+' dBm'));list.append(row)
+  }
+  box.append(list)
+ }
+ if(!busy){const again=node('button','重新查找');again.onclick=()=>{again.disabled=true;again.textContent='查找中…';send('scan')};box.append(again)}
+}
+
+const scores=[
+ {seconds:5,title:'双翼',caption:'两车同时向外展翼，回正后沿弧线倒回。',tracks:['L7 F7 R7 -5 r7 f7 l7 -3','R7 F7 L7 -5 l7 f7 r7 -3']},
+ {seconds:15,title:'追浪',caption:'蓝车先入 S 弯，橙车跟进。回程交换领跑。',tracks:['L8 F6 R16 F6 L8 F8 -42 f8 l8 f6 r16 f6 l8 -4','-18 R8 F6 L16 F6 R8 F8 -6 f8 r8 f6 l16 f6 r8 -22']},
+ {seconds:30,title:'环舞',caption:'双车向外绕环，轮流穿弯，最后同步收尾。',tracks:['F4 L44 -6 l44 f4 -6 L7 F8 R7 -6 r7 f8 l7 -56 L7 F5 R14 F5 L7 -6 l7 f5 r14 f5 l7 -4','F4 R44 -6 r44 f4 -56 R7 F8 L7 -6 l7 f8 r7 -6 R7 F5 L14 F5 R7 -6 r7 f5 l14 f5 r7 -4']}
+]
+let score=scores[0]
+function pairList(message,devices=[],busy=false){
+ box.replaceChildren(node('p',message))
+ const ids=[]
+ for(const car of ['Blue','Amber']){
+  const matches=devices.filter(d=>d.car===car)
+  const row=node('div','','row slot')
+  row.append(node('strong','小车 · '+car),node('small',matches.length===1?'已找到':matches.length?'请只开启一辆同名车':busy?'查找中…':'未找到'))
+  if(matches.length===1)ids.push(matches[0].id)
+  box.append(row)
+ }
+ if(busy)return
+ const connect=node('button',ids.length===2?'连接这两辆车':'重新查找','primary')
+ connect.id='confirmPair'
+ connect.onclick=()=>{connect.disabled=true;ids.length===2?send('pair',ids.join(',')):send('scan')}
+ box.append(connect)
+}
+function openDuo(){
+ if(locked)return
+ if(manual)mode(false)
+ dialog('双车节目')
+ box.innerHTML=`<div id="duoStage">
+ <div id="songList"></div><p id="phrase"></p>
+ <div id="lanes">
+  <div class="legend"><div class="lane"><b>Blue</b><span></span></div>
+  <div class="lane"><b>Amber</b><span></span></div></div>
+  <canvas id="choreo" aria-label="两车行驶示意图，非实时定位"></canvas>
+  <div class="row"><small id="duoTime"></small><small id="duoState"></small></div>
+  <progress id="bar" value="0"></progress>
+ </div>
+ <p id="duoHint"></p>
+ <div class="row" id="duoActions"><button id="rehearse">预演</button><button id="duoHold" class="primary"></button></div>
+ </div>`
+ const hold=$('duoHold'),demo=$('rehearse')
+ const buttons=scores.map(s=>{
+  const b=node('button',s.title)
+  b.append(node('small',s.seconds+' s'))
+  b.onclick=()=>{if(!show){score=s;select()}}
+  $('songList').append(b)
+  return b
+ })
+ function select(){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',score===scores[i]))
+  $('phrase').textContent=score.caption
+  plot=duoPaths(score)
+  paintDuo(0,false)
+ }
+ select()
+ $('duoHint').textContent=paired?'先架空试转。蓝左橙右、同向分开，四周留空。松手停车。':session?'保留当前连接，加入另一辆车。':'蓝车在左，橙车在右。轨迹仅为示意，预演不发车。'
+ hold.textContent=paired?'按住双车行驶':session?'切换到双车':'查找两辆车'
+ if(!paired){
+  hold.disabled=!radio
+  hold.onclick=()=>{
+   if(session){switchCars('both','节目');return}
+   resumeProgram=true;dialog('连接双车');pairList('正在查找…',[],true);send('scan')
+  }
+ }else{
+  hold.oncontextmenu=e=>e.preventDefault()
+  hold.onpointerdown=e=>{
+   if(show||e.button!==0||!session||!paired||document.hidden)return
+   e.preventDefault();hold.setPointerCapture(e.pointerId);startShow(e.pointerId)
+  }
+  hold.onpointerup=hold.onpointercancel=hold.onlostpointercapture=e=>{if(show?.pointer===e.pointerId)stop()}
+  hold.onpointermove=e=>{
+   if(show?.pointer!==e.pointerId)return
+   const r=hold.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)stop()
+  }
+ }
+ demo.onclick=()=>show?stop():startShow(null)
+}
+
+// Same 100 ms timeline as Duet. Integrate the two steering models at 20 ms.
+// The distance scale and starting separation are for illustration, not telemetry.
+let plot=null
+function duoPaths(s){
+ return s.tracks.map((line,k)=>{
+  const commands=line.split(' ').flatMap(token=>Array(+token.slice(1)).fill(token[0]))
+  const cfg=profile(k?'Amber':'Blue')
+  const quarter=savedTurn(k?'Amber':'Blue')||previewQuarter
+  let x=k ? .68 : -.68,y=0,yaw=-Math.PI/2
+  const points=[[x,y,yaw]]
+  for(const c of commands){
+   const d=c==='-'?0:c===c.toUpperCase()?1:-1
+   const ratio=d<0&&cfg?cfg.b/cfg.f:1
+   const q=cfg?(c.toUpperCase()==='L'?cfg.l:cfg.r):quarter
+   const a=d*ratio*(c.toUpperCase()==='L'?-1:c.toUpperCase()==='R'?1:0)*Math.PI/(100*q)
+   for(let i=0;i<5;i++){
+    x+=d*ratio*.02*Math.cos(yaw+a/2);y+=d*ratio*.02*Math.sin(yaw+a/2);yaw+=a
+    points.push([x,y,yaw])
+   }
+  }
+  return {commands,points,color:k?'#ed641a':'#235ded'}
+ })
+}
+function paintDuo(t,running){
+ const field=$('choreo'),g=field.getContext('2d'),dpr=devicePixelRatio||1
+ const w=field.clientWidth,h=field.clientHeight
+ if(!w||!h)return
+ if(field.width!==Math.round(w*dpr)||field.height!==Math.round(h*dpr)){
+  field.width=Math.round(w*dpr);field.height=Math.round(h*dpr)
+ }
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
+ if(!plot.bounds){
+  const all=plot.flatMap(v=>v.points),limits=k=>[Math.min(...all.map(p=>p[k])),Math.max(...all.map(p=>p[k]))]
+  plot.bounds=[...limits(0),...limits(1)]
+ }
+ const [x0,x1,y0,y1]=plot.bounds
+ const z=Math.min((w-38)/(x1-x0||1),(h-34)/(y1-y0||1))
+ const tx=x=>w/2+(x-(x0+x1)/2)*z,ty=y=>h/2+(y-(y0+y1)/2)*z
+ g.fillStyle='#d7e0ef'
+ for(let x=8;x<w;x+=16)for(let y=8;y<h;y+=16)g.fillRect(x,y,1.3,1.3)
+ const idx=Math.round(t*50)
+ const names={F:'前进',L:'左弯',R:'右弯',f:'后退',l:'左倒弯',r:'右倒弯','-':'停车'}
+ box.querySelectorAll('.lane span').forEach((label,k)=>{
+  const {commands,points,color}=plot[k]
+  const at=Math.min(idx,points.length-1)
+  label.textContent=running?names[commands[Math.floor(t*10)]||'-']:'停车'
+  g.save()
+  g.strokeStyle=color;g.lineJoin=g.lineCap='round'
+  function line(n){
+   g.beginPath()
+   for(let i=0;i<=n;i++)g.lineTo(tx(points[i][0]),ty(points[i][1]))
+   g.stroke()
+  }
+  g.globalAlpha=.4;g.lineWidth=2.2;g.setLineDash([4,4]);line(points.length-1)
+  g.setLineDash([]);g.globalAlpha=.88;g.lineWidth=3;line(at)
+  const [x,y,yaw]=points[at]
+  g.globalAlpha=1;g.translate(tx(x),ty(y));g.rotate(yaw)
+  g.fillStyle=color;g.strokeStyle='white';g.lineWidth=1.6
+  g.beginPath();g.roundRect(-11,-7,22,14,[3,6,6,3]);g.fill();g.stroke()
+  g.fillStyle='#13284d';g.fillRect(-6,-5,10,10)
+  g.fillStyle='#caedff';g.fillRect(1,-4,3,8)
+  g.fillStyle='white';g.fillRect(7,-4,2,3);g.fillRect(7,1,2,3)
+  g.restore()
+ })
+ $('bar').max=score.seconds;$('bar').value=t
+ $('duoTime').textContent=t.toFixed(1)+' / '+score.seconds+' s'
+ $('duoState').textContent=running?(show.live?'指令示意 · 非定位':'模拟预演'):paired?'双车已连接':'未连接双车'
+}
+window.addEventListener('resize',()=>{if(panel.open&&$('choreo')&&!show)paintDuo(0,false)})
+function startShow(pointer){
+ if(locked||show||document.hidden||!panel.open)return
+ const live=pointer!==null
+ const start=performance.now()
+ show={live,pointer,start,last:start}
+ for(const b of box.querySelectorAll('#songList button'))b.disabled=true
+ $('duoHold').disabled=!live
+ $('rehearse').disabled=live
+ if(live){
+  $('duoHold').classList.add('held');$('duoHold').textContent='松开停车'
+  send('duet',String(score.seconds))
+ }else $('rehearse').textContent='停止'
+ paintDuo(0,true)
+ ticker=setInterval(()=>{
+  const t=performance.now(),s=(t-start)/1000
+  if(!show||document.hidden||!panel.open||s>=score.seconds||
+     (live&&(!paired||!session||t-show.last>160)))return stop()
+  show.last=t
+  if(live)send('held')
+  paintDuo(s,true)
+ },50)
+}
+function endShow(){
+ const {start,live}=show
+ show=null
+ if(!$('duoStage'))return
+ for(const b of box.querySelectorAll('#songList button'))b.disabled=false
+ $('rehearse').disabled=false;$('rehearse').textContent='预演'
+ $('duoHold').disabled=!paired&&!radio
+ if(live){$('duoHold').classList.remove('held');$('duoHold').textContent='按住双车行驶'}
+ paintDuo(Math.min((performance.now()-start)/1000,score.seconds),false)
+}
+
+// Distance along the design polyline. Canvas y increases downward.
+function atDistance(s){
+ let i=runPath.findIndex(p=>p[2]>=s&&p[2]>0)
+ if(i<1)return runPath.at(-1).slice(0,2)
+ const a=runPath[i-1],b=runPath[i],u=(s-a[2])/(b[2]-a[2])
+ return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]
+}
+// Directed trajectory search. Compare the pose at ordered distances along
+// the ink, including reversals. A nearby later arm is not a shortcut.
+function cutsFor(ps){
+ // Estimate heading over a neighbourhood as well as adjacent edges.
+ // A rounded hand-drawn cusp may contain several individually mild bends.
+ const turns=[],sums=[0]
+ for(let i=1;i<ps.length;i++)sums.push(sums[i-1]+dist(ps[i],ps[i-1]))
+ const total=sums.at(-1),reach=Math.min(52,total*.12)
+ const pointAt=(s,i,step)=>{
+  let k=i
+  while(k+step>=0&&k+step<ps.length&&(sums[k+step]-s)*step<0)k+=step
+  const j=k+step
+  if(!ps[j])return ps[k]
+  const f=(s-sums[k])/(sums[j]-sums[k]||1)
+  return ps[k].map((v,n)=>v+(ps[j][n]-v)*f)
+ }
+ let s=0
+ for(let i=1;i+1<ps.length;i++){
+  const a=ps[i-1],b=ps[i],c=ps[i+1],ab=dist(a,b),bc=dist(b,c)
+  s+=ab
+  if(!ab||!bc)continue
+  const angle=Math.acos(clamp(((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1]))/ab/bc,-1,1))
+  const u=pointAt(s-reach,i,-1),v=pointAt(s+reach,i,1)
+  const broad=Math.acos(clamp(((b[0]-u[0])*(v[0]-b[0])+(b[1]-u[1])*(v[1]-b[1]))/(dist(u,b)*dist(v,b)||1),-1,1))
+  const strength=Math.max(broad,Math.min(ab,bc)>reach*.25?angle:0)
+  if(strength>1.38)turns.push({s,angle:strength})
+ }
+ const found=[]
+ for(const t of turns.sort((a,b)=>b.angle-a.angle)){
+  if(found.every(c=>Math.abs(t.s-c.s)>reach*.84))found.push(t)
+ }
+ return found.sort((a,b)=>a.s-b.s)
+}
+const motionName={0:'停车换向',1:'前进',2:'倒车',5:'前进左转',9:'前进右转',6:'倒车 · 左打方向',10:'倒车 · 右打方向'}
+function hasReverse(p){return p?.masks.some(m=>m&2)}
+function reverseMarks(p){
+ const marks=[]
+ for(let i=0;i<p.masks.length;i++){
+  if(!(p.masks[i]&2))continue
+  let j=i+1
+  while(j<p.masks.length&&(p.masks[j]&2))j++
+  const mid=Math.floor(i+(j-i)*.38)
+  marks.push([...p.points[mid],p.angles[mid]])
+  i=j-1
+ }
+ return marks
+}
+function encodeRuns(masks){
+ const runs=[]
+ for(const m of masks){
+  if(runs.at(-1)?.[0]===m)runs.at(-1)[1]++
+  else runs.push([m,1])
+ }
+ return runs.map(r=>r.join(':')).join(',')
+}
+function solveSigned(duration,quarter,cuts,cfg){
+ const total=Math.round(duration*50),n=total-32*cuts.length
+ if(n<12*(cuts.length+1)||cuts.length>6)return null
+ const ratio=cfg?cfg.b/cfg.f:1
+ let weight=0,prev=0
+ const times=[...cuts,{s:length}].map((c,i)=>{
+  weight+=(c.s-prev)/(i%2?ratio:1);prev=c.s;return weight
+ })
+ const stops=times.slice(0,-1).map(w=>Math.round(n*w/weight))
+ const ends=[0,...stops,n]
+ if(ends.some((e,i)=>i&&e-ends[i-1]<12))return null
+ const moved=i=>i%2?ratio:1
+ const distance=ends.slice(1).reduce((s,e,i)=>s+(e-ends[i])*moved(i),0)
+ const ds=length/distance,omega=Math.PI/100/quarter
+ let travel=0
+ const pts=[atDistance(0)]
+ for(let j=0;j+1<ends.length;j++){
+  for(let i=ends[j];i<ends[j+1];i++){travel+=moved(j)*ds;pts.push(atDistance(Math.min(length,travel)))}
+ }
+ const yaw=Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])
+ const moves=new Map()
+ function delta(h,k){
+  const key=cfg?h+':'+k:h*3+k
+  if(!moves.has(key)){
+   const ang=yaw+(h+k/2)*omega,d=k?ds*Math.sin(omega/2)/(omega/2):ds
+   moves.set(key,[d*Math.cos(ang),d*Math.sin(ang)])
+  }
+  return moves.get(key)
+ }
+ const spread=Math.round(.24/omega)
+ let beam=[...new Set([0,spread,-spread,Math.round(spread/2),-Math.round(spread/2)])].map(h=>({
+   x:pts[0][0],y:pts[0][1],h,k:0,age:12,cost:0
+ }))
+ const look=Math.max(10,Math.round(quarter*13))
+ let segment=0
+ for(let i=1;i<=n;i++){
+  const fresh=i===ends[segment]+1,remaining=ends[segment+1]-i
+  const dir=segment%2?-1:1
+  const [tx,ty]=pts[i],candidates=[]
+  const ahead=Math.min(remaining,look),[ax,ay]=pts[i+ahead]
+  for(const p of beam){
+   for(let k=-1;k<=1;k++){
+    const change=fresh||k!==p.k
+    if(change&&(!fresh&&p.age<12||remaining<11))continue
+    const speed=moved(segment)
+    const deltaH=cfg?k*speed*quarter/(dir*k<0?cfg.l:cfg.r):k
+    const [dx,dy]=delta(p.h,deltaH)
+    const x=p.x+dir*dx*speed,y=p.y+dir*dy*speed,h=p.h+deltaH
+    const e=((x-tx)**2+(y-ty)**2)/(ds*ds)
+    const cost=p.cost+e*(remaining?1:20)+(change&&!fresh?(k*p.k<0?95:45):0)+(k?1.4:0)
+    const [vx,vy]=delta(h,0)
+    let forecast=((x+dir*vx*speed*ahead-ax)**2+(y+dir*vy*speed*ahead-ay)**2)/(ds*ds)
+    if(remaining<look&&segment<cuts.length){
+     const jump=Math.min(look-remaining,n-i-remaining)
+     const [bx,by]=pts[i+remaining+jump]
+     forecast+=((x+dir*vx*(speed*remaining-moved(segment+1)*jump)-bx)**2+(y+dir*vy*(speed*remaining-moved(segment+1)*jump)-by)**2)/(ds*ds)
+    }
+    candidates.push({x,y,h,k,cost,age:change?1:Math.min(12,p.age+1),rank:cost+forecast*3,prev:p,dir})
+   }
+  }
+  candidates.sort((a,b)=>a.rank-b.rank)
+  const seen=new Set();beam=[]
+  for(const p of candidates){
+   const key=((((cfg?Math.round(p.h*2):p.h)*3+p.k)*13+p.age)*4096+Math.round((p.x-tx)/ds*1.5))*4096+Math.round((p.y-ty)/ds*1.5)
+   if(seen.has(key))continue
+   seen.add(key);beam.push(p)
+   if(beam.length===90)break
+  }
+  if(!beam.length)return null
+  if(!remaining)segment++
+ }
+ const chain=[]
+ for(let p=beam[0];p;p=p.prev)chain.push(p)
+ chain.reverse()
+ const masks=[],points=[pts[0]],angles=[yaw+chain[0].h*omega],errors=[]
+ for(let i=1;i<=n;i++){
+  const p=chain[i]
+  if(stops.includes(i-1)){
+   for(let t=0;t<32;t++){masks.push(0);points.push(points.at(-1));angles.push(angles.at(-1))}
+  }
+  const k=p.dir*p.k
+  masks.push((p.dir<0?2:1)|(k<0?4:k>0?8:0))
+  points.push([p.x,p.y]);angles.push(yaw+p.h*omega)
+  errors.push(dist(points.at(-1),pts[i]))
+ }
+ const span=k=>Math.max(...pts.map(p=>p[k]))-Math.min(...pts.map(p=>p[k]))
+ const scale=Math.max(1,Math.hypot(span(0),span(1)))
+ const peak=Math.max(...errors)/scale,mean=errors.reduce((a,b)=>a+b,0)/n/scale
+ return {masks,points,angles,cm:cfg?distance*cfg.f/50:null,score:encodeRuns(masks),ms:total*20,yaw:angles[0],peak,mean,ds}
+}
+function signedPlan(duration,quarter,cfg){
+ const turns=cutsFor(path)
+ let s=0
+ for(let i=1;i+2<path.length;i++){
+  const [a,b,c,d]=path.slice(i-1,i+3),u=dist(a,b),v=dist(c,d)
+  s+=u
+  const mid=s+dist(b,c)/2
+  if(dist(b,c)<Math.min(u,v)*.40&&
+    (b[0]-a[0])*(d[0]-c[0])+(b[1]-a[1])*(d[1]-c[1])<-.84*u*v){
+   turns.push({s:mid,angle:Math.PI})
+  }
+ }
+ turns.sort((a,b)=>a.s-b.s)
+ const opts=[],seen=new Set()
+ const probable=turns.filter(c=>c.angle>=1.8)
+ const options=[probable,turns,turns.filter(c=>c.angle>=2.21),[]]
+ // Also try changing direction at just one ambiguous corner, independently
+ // of the other turns, instead of tying all decisions to a single threshold.
+ for(const corner of turns.filter(c=>c.angle<2.38).slice(0,5)){
+  options.push(turns.filter(c=>c===corner?!probable.includes(c):probable.includes(c)))
+ }
+ for(const cuts of options){
+  const key=cuts.map(c=>c.s).join(',')
+  if(seen.has(key))continue
+  seen.add(key)
+  const p=solveSigned(duration,quarter,cuts,cfg)
+  if(!p)continue
+  p.rank=p.peak+p.mean*2+cuts.length*.002+(runnable(p)?0:1)
+  opts.push(p)
+  if(runnable(p)&&p.peak<.04)break
+ }
+ return opts.sort((a,b)=>a.rank-b.rank)[0]||null
+}
+// Constant-speed bicycle model, straight or full lock. Minimize tracking
+// error over the whole path, not just the direction to the next waypoint.
+// Fit a circular tangent after reversing past the junction. Two neutral
+// holds separate direction changes. Quantize the same phases the radio runs.
+function shuttlePlan(duration,quarter,cfg){
+ const {a,b,j,c,L,J,H,yaw,angle,sign}=branch
+ const ratio=cfg?cfg.b/cfg.f:1
+ if(cfg)quarter=sign<0?cfg.l:cfg.r
+ const ticks=Math.round(duration*50),turn=Math.round(quarter*angle*100/Math.PI)
+ const straight=ticks-turn-64
+ if(straight<=0)return null
+ const omega=Math.PI/(100*quarter)
+ const ds=(L+(L-J)/ratio+H)/(straight-(1/ratio-1)*Math.tan(angle/2)/omega)
+ if(!(ds>0))return null
+ const setback=ds/omega*Math.tan(angle/2)
+ if(setback>J-8)return null
+ const out=Math.round(L/ds),back=Math.round((L-J+setback)/(ds*ratio)),tail=straight-out-back
+ if(Math.min(out,back,turn,tail)<15)return null
+ const steer=sign>0?9:5,score=[out,back,turn,tail,steer].join(',')
+ const masks=[],points=[a],angles=[yaw],errors=[]
+ let [x,y]=a,h=yaw
+ for(const [count,m] of [[out,1],[32,0],[back,2],[32,0],[turn,steer],[tail,1]]){
+  for(let k=0;k<count;k++){
+   const da=m===steer?sign*omega:0,d=m===0?0:m===2?-ds*ratio:da?ds*Math.sin(da/2)/(da/2):ds
+   x+=d*Math.cos(h+da/2);y+=d*Math.sin(h+da/2);h+=da
+   const p=[x,y]
+   angles.push(h);masks.push(m);points.push(p)
+   errors.push(Math.min(dist(p,project(p,a,b)),dist(p,project(p,j,c))))
+  }
+ }
+ const scale=Math.hypot(L,H)
+ const peak=Math.max(...errors,dist(points[out],b),dist(points.at(-1),c))/scale
+ return {points,masks,angles,cm:cfg?(out+back*ratio+turn+tail)*cfg.f/50:null,score:encodeRuns(masks),ds,ms:ticks*20,yaw,peak,mean:errors.reduce((s,v)=>s+v,0)/ticks/scale}
+}
+// Plan directly in the car's calibrated forward/reverse time scale.
+function makePlan(duration,quarter){
+ const cfg=typeof profile==='function'&&typeof vehicleId!=='undefined'&&vehicleId?profile(vehicleId):null
+ return basePlan(duration,quarter,cfg)
+}
+function basePlan(duration,quarter,cfg){
+ if(length<20||!Number.isFinite(length)||!(duration>=1&&duration<=10&&quarter>=.3&&quarter<=4))return null
+ if(branch)return shuttlePlan(duration,quarter,cfg)
+ if(sharp)return signedPlan(duration,quarter,cfg)
+ if(cfg)return solveSigned(duration,quarter,[],cfg)
+ const n=Math.ceil(duration/.05),dt=duration/n,step=length/n
+ const dwell=Math.ceil(.24/dt),turn=Math.PI/2*dt/quarter
+ const samples=Array.from({length:n+1},(_,i)=>atDistance(i*step))
+ const heading=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+ const yaw=heading(samples[0],runPath.find(p=>p[2]>0))
+ const origin={x:samples[0][0],y:samples[0][1],angle:0,dir:0,held:0,cost:0}
+ const moves=new Map()
+ function motion(a,d){
+  const key=3*a+d
+  if(!moves.has(key)){
+   const mid=yaw+(a+d/2)*turn,ds=d?step*Math.sin(turn/2)/(turn/2):step
+   moves.set(key,[Math.cos(mid)*ds,Math.sin(mid)*ds])
+  }
+  return moves.get(key)
+ }
+ let beam=[origin]
+ for(let i=1;i<=n;i++){
+  const [tx,ty]=samples[i], candidates=[]
+  const [lx,ly]=samples[Math.min(i+5,n)]
+  for(const p of beam){
+   for(const d of [0,-1,1]){
+    const change=d!==p.dir
+    if(i>1&&change&&(p.held<dwell||n-i+1<dwell))continue
+    const [dx,dy]=motion(p.angle,d)
+    const x=p.x+dx,y=p.y+dy,angle=p.angle+d
+    const held=change?1:Math.min(dwell,p.held+1)
+    const e=((x-tx)**2+(y-ty)**2)/(step*step)
+    const cost=p.cost+e*(i===n?8:1)+(change ? .55 : 0)
+    const [vx,vy]=motion(angle,0),ahead=Math.min(n-i,5)
+    const forecast=((x+ahead*vx-lx)**2+(y+ahead*vy-ly)**2)/(step*step)
+    candidates.push({x,y,angle,dir:d,held,cost,rank:cost+forecast*2,prev:p})
+   }
+  }
+  candidates.sort((a,b)=>a.rank-b.rank)
+  const seen=new Set()
+  beam=[]
+  for(const c of candidates){
+   const key=[c.angle,c.dir,c.held,Math.round((c.x-tx)/step),Math.round((c.y-ty)/step)].join(',')
+   if(seen.has(key))continue
+   seen.add(key);beam.push(c)
+   if(beam.length===64)break
+  }
+ }
+ const masks=[],points=[]
+ for(let p=beam[0];p;p=p.prev){
+  points.push([p.x,p.y])
+  if(p.prev)masks.push(p.dir<0?5:p.dir>0?9:1)
+ }
+ masks.reverse();points.reverse()
+ const bound=k=>Math.max(...samples.map(p=>p[k]))-Math.min(...samples.map(p=>p[k]))
+ const scale=Math.max(1,Math.hypot(bound(0),bound(1)))
+ const errors=points.map((p,i)=>dist(p,samples[i])/scale)
+ const peak=Math.max(...errors),mean=errors.reduce((s,v)=>s+v,0)/errors.length
+ return {masks,points,ms:duration*1000,peak,mean,yaw}
+}
+// Fractions of the route bounding-box diagonal, not ground measurements.
+function runnable(p){return !!p&&p.peak<=.075&&p.mean<=.032}
+function recommend(quarter){
+ if(branch||sharp)return makePlan(10,quarter)
+ let best=null
+ for(const duration of [4,6,8,9,10]){
+  const p=makePlan(duration,quarter)
+  if(!p)continue
+  if(!best||p.mean+p.peak*.5<best.mean+best.peak*.5)best=p
+  if(best.mean<=.008&&best.peak<=.03)break
+ }
+ return best
+}
+$('road').onclick=()=>{
+ if(manual||locked||length<20)return
+ if(paired){pickSingle('路线');return}
+ dialog(session?'实车路线 · '+vehicleId:'路线预测')
+ box.innerHTML=`<div id="routeControls">
+  <svg id="preview" viewBox="0 0 360 408" aria-label="蓝线为设计，橙线为指令预测">
+   <path stroke="#2659ea"/><path stroke="#e85c16" stroke-dasharray="7 5"/>
+   <polygon id="startArrow" points="-9,-7 11,0 -9,7 -5,0" fill="#123582" stroke="white"/>
+   <g id="backArrow" stroke="#a63d03" stroke-width="3" fill="none"></g>
+   <circle id="finishPoint" r="5" stroke="#2659ea" fill="white"/>
+  </svg>
+  <div class="inputs">
+   <label>总时长（秒）<input id="seconds" type="number" inputmode="decimal" min="1" max="10" step=".1"></label>
+   <label>转一圈（秒）<input id="quarter" type="number" inputmode="decimal" min="1.2" max="16" step=".01" placeholder="示例 4.4"></label>
+   <button id="suggest">推荐</button>
+  </div>
+  <p id="planNote" role="status"></p>
+  <button id="holdRun" class="primary" disabled>按住行驶 · 松开停车</button>
+ </div>`
+ const hold=$('holdRun'),inputs=box.querySelectorAll('input'),suggest=$('suggest')
+ const seconds=$('seconds'),quarter=$('quarter'),note=$('planNote')
+ const key='antipolis.turn.'+vehicleId
+ quarter.value=session&&savedTurn()?+(savedTurn()*4).toFixed(3):''
+ const measured=session&&profile(vehicleId)
+ if(measured){quarter.readOnly=true;quarter.title='左右转弯均值，可在车库修改';quarter.parentElement.firstChild.textContent='平均每圈（秒）'}
+ seconds.value=10
+ const turnTime=()=>quarter.value===''&&!quarter.validity.badInput?previewQuarter:+quarter.value/4
+ let plan
+ function refresh(proposed=null){
+  if(auto)return
+  if(proposed)seconds.value=proposed.ms/1000
+  plan=proposed||makePlan(+seconds.value,turnTime())
+  if(plan?.cm&&plan.ms!==+seconds.value*1000)seconds.value=plan.ms/1000
+  const example=plan&&!quarter.value&&plan.masks.some(m=>m!==1)
+  hold.disabled=session?(!runnable(plan)||example):!radio
+  const hint=!plan&&(branch||sharp)?'请增加时长或分段画。':!plan?'总时长 1–10 秒，每圈 1.2–16 秒。':!runnable(plan)?
+    (proposed||+seconds.value>=10?'转弯过急，请放宽弯道或分段画。':'偏差较大，请点「推荐」或放宽弯道。'):
+    example?'暂按每圈 4.4 秒预演。请到车库标定，或填入实测一圈的用时。':
+    '车头对准箭头。换档后请重新测量，空地试车，无避障。'
+  note.textContent=(runnable(plan)?(hasReverse(plan)?'含倒车 · 换向 '+plan.masks.filter((m,i)=>m===0&&plan.masks[i-1]!==0).length+' 次。':'')+'蓝线设计 · 橙线预测。':'仅显示原稿。')+
+   (plan?.cm?'预计行程 '+(plan.cm/100).toFixed(2)+' m。':'')+
+   (!session&&runnable(plan)?'仅做模拟，连接小车后可按住行驶。':hint)
+  note.classList.toggle('warn',!runnable(plan)||!!session&&example)
+  hold.textContent=!session?(radio?'连接小车':'仅在 App 内可连接'):!runnable(plan)?'请先调整路线或时长':example?'请先填写转弯时间':(hasReverse(plan)?'按住折返 · 松开停车':'按住行驶 '+seconds.value+' 秒 · 松开停车')
+  hold.dataset.idle=hold.textContent
+  const lines=$('preview').querySelectorAll('path')
+  const plot=ps=>'M'+ps.map(p=>p.slice(0,2).join(',')).join(' L')
+  lines[0].setAttribute('d',plot(runPath))
+  const shown=runnable(plan)?plan:null
+  lines[1].setAttribute('d',shown?plot(shown.points):'')
+  $('backArrow').replaceChildren()
+  if(shown)for(const [x,y,h] of reverseMarks(shown)){
+   const arrow=document.createElementNS('http://www.w3.org/2000/svg','polyline')
+   arrow.setAttribute('points','-6,-5 0,0 -6,5')
+   arrow.setAttribute('transform','translate('+x+' '+y+') rotate('+(180+h*180/Math.PI)+')')
+   $('backArrow').append(arrow)
+  }
+  const bounds=runPath.concat(shown?.points||[]),xs=bounds.map(p=>p[0]),ys=bounds.map(p=>p[1])
+  const x=Math.min(...xs)-16,y=Math.min(...ys)-16
+  $('preview').setAttribute('viewBox',[x,y,Math.max(...xs)-x+16,Math.max(...ys)-y+16].join(' '))
+  $('startArrow').setAttribute('transform','translate('+runPath[0].slice(0,2).join(' ')+') rotate('+(plan?plan.yaw*180/Math.PI:0)+')')
+  $('startArrow').style.display=shown?'':'none'
+  $('finishPoint').setAttribute('cx',runPath.at(-1)[0])
+  $('finishPoint').setAttribute('cy',runPath.at(-1)[1])
+ }
+ seconds.oninput=()=>refresh()
+ quarter.oninput=()=>{
+  if(session&&!measured)try{
+   if(!quarter.value)localStorage.removeItem(key)
+   else if(+quarter.value>=1.2&&+quarter.value<=16)localStorage.setItem(key,String(+quarter.value/4))
+  }catch{}
+  refresh()
+ }
+ suggest.onclick=()=>{if(!auto)refresh(recommend(turnTime()))}
+ suggest.click()
+ if(!session){hold.onclick=()=>{resumePlan=true;$('ble').click()};return}
+ hold.oncontextmenu=e=>e.preventDefault()
+ hold.onpointerdown=e=>{
+  if(!session||manual||locked||paired||hold.disabled||!runnable(plan)||auto||e.button!==0||document.hidden||!panel.open)return
+  e.preventDefault();hold.setPointerCapture(e.pointerId)
+  for(const input of inputs)input.disabled=true
+  suggest.disabled=true
+  auto={id:e.pointerId,start:performance.now()}
+  hold.classList.add('held');hold.textContent='松开停车'
+  function step(){
+   if(!auto||!session||!panel.open||document.hidden)return stop()
+   const now=performance.now()
+   if(now-(auto.last??auto.start)>120)return stop()
+   auto.last=now
+   const progress=(now-auto.start)/plan.ms
+   if(progress>=1)return stop()
+   if(plan.score){
+    if(!auto.sent){auto.sent=true;send('shuttle',plan.score)}
+    else send('keep')
+    const m=plan.masks[Math.floor(progress*plan.masks.length)]
+    hold.textContent=motionName[m]+' · 松开停车'
+    return
+   }
+   send('auto',String(plan.masks[Math.floor(progress*plan.masks.length)]))
+  }
+  ticker=setInterval(step,20);step()
+ }
+ hold.onpointermove=e=>{
+  if(auto?.id!==e.pointerId)return
+  const r=hold.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)stop()
+ }
+ hold.onpointerup=hold.onpointercancel=hold.onlostpointercapture=e=>{if(auto?.id===e.pointerId)stop()}
+}
+</script><script src="studio.js"></script><script>
+new ResizeObserver(fit).observe(canvas);compute();fit()
+</script></body></html>
