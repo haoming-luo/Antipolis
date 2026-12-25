@@ -14,7 +14,7 @@ We’d propped it up with all four wheels off the ground. From my computer, I to
 
 That was the first run of Project Antipolis.
 
-## A name from the south of France
+## A Name from the Mediterranean
 
 Provence-Alpes-Côte d’Azur is one of my favorite parts of France. Follow the Mediterranean coast from Cannes toward Nice and you’ll come to Antibes. More than two thousand years ago, the Greeks called it **Ἀντίπολις**. In the Latin alphabet, that’s Antipolis.
 
