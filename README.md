@@ -43,19 +43,19 @@
 
 <p align="center">
   <img src="docs/images/eight.png" width="29%" alt="手绘八字路线">
-  <img src="docs/images/garage.png" width="29%" alt="车库与动作库">
+  <img src="docs/images/garage.png" width="29%" alt="剧场与动作库">
   <img src="docs/images/duet.png" width="29%" alt="双车追浪预演">
 </p>
 
 这两辆小车，是我们探索物理 AI（Physical AI）的起点。
 
-我希望有一天，再打开 Antipolis 的「车库」，里面已经住着各式各样的机器人。到那时，我们可以给它们再排一支「追浪」。
+我希望有一天，再打开 Antipolis 的「剧场」，台上已经有了各式各样的机器人。到那时，我们可以给它们再排一支「追浪」。
 
 ---
 
 ### 试试「追浪」
 
-下载并解压项目，用浏览器打开 [App/Resources/index.html](App/Resources/index.html)，依次选择「车库 → 双车节目 → 追浪 → 预演」。没有小车也可以看。
+下载并解压项目，用浏览器打开 [App/Resources/index.html](App/Resources/index.html)，依次选择「剧场 → 双车节目 → 追浪 → 预演」。没有小车也可以看。
 
 [第一次实车实验的笔记](Mac/GP6WCAR.md) · [Antipolis 研究书架](docs/reading.md)
 

@@ -254,9 +254,9 @@ nav svg{width:16px}
 @media(orientation:landscape) and (max-height:345px){#record{top:26px;min-height:30px}.sheet .stage{height:128px}}
 </style></head>
 <body><div id="app">
-<header><div class="logo"><svg viewBox="0 0 1024 1024" style="stroke:none"><rect width="1024" height="1024" rx="232" fill="#06b6eb"/><path fill="white" d="M122 790 507 220H660L877 790H708L565 397 313 790Z"/><path fill="white" d="M451 671 521 562H766L806 671Z"/><path fill="white" d="M153 527 213 437H295L235 527ZM223 414 261 357H343L305 414Z"/></svg>Antipolis</div><button id="ble" data-icon="bluetooth">连接小车</button></header>
+<header><div class="logo"><svg viewBox="0 0 1024 1024" style="stroke:none"><rect width="1024" height="1024" rx="232" fill="#06b6eb"/><path fill="white" d="M122 790 507 220H660L877 790H708L565 397 313 790Z"/><path fill="white" d="M451 671 521 562H766L806 671Z"/><path fill="white" d="M153 527 213 437H295L235 527Z"/><circle cx="311" cy="351" r="60" fill="white"/></svg>Antipolis</div><button id="ble" data-icon="bluetooth">连接小车</button></header>
 <div id="notice" hidden role="status"></div>
-<nav><button id="route" data-icon="path" aria-pressed="true">画路线</button><button id="drive" data-icon="wheel" aria-pressed="false">遥控</button><button id="garage" data-icon="garage" aria-haspopup="dialog">车库</button></nav>
+<nav><button id="route" data-icon="path" aria-pressed="true">画路线</button><button id="drive" data-icon="wheel" aria-pressed="false">遥控</button><button id="garage" data-icon="theatre" aria-haspopup="dialog">剧场</button></nav>
 <main><canvas id="map" aria-label="路线画板，点击设置途经点或拖动画线"></canvas>
 <div class="tools"><button id="library" data-icon="folder">路线库</button><div class="pair"><button id="undo" aria-label="撤销" data-icon="undo"></button><button id="redo" aria-label="重做" data-icon="undo"></button><i></i><button id="clear" aria-label="清空路线" data-icon="trash"></button></div></div>
 <div id="hint"><span></span></div></main>
@@ -281,7 +281,7 @@ nav svg{width:16px}
 <dialog id="panel"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div><div id="content"></div></dialog>
 <script>
 const $=s=>document.getElementById(s),icons={
- garage:'M3 21V8l9-5 9 5v13M6 21V11h12v10M7 15h10M7 19h10',
+ theatre:'M2 4h20M4 4v16h4c0-3-1-6-3-7 3-2 5-5 5-9m10 0v16h-4c0-3 1-6 3-7-3-2-5-5-5-9M2 20h20',
  duet:'M2 6h8v12H2zM14 6h8v12h-8zM4 10h4m8 0h4M4 15h4m8 0h4',
  bluetooth:'M5 6l13 12-6 4V2l6 4L5 18',
  gear:'M20 9a8.5 8.5 0 1 0 0 6M20 4v5h-5M8 13l3-3 3 3',
@@ -1400,7 +1400,7 @@ $('road').onclick=()=>{
  const key='antipolis.turn.'+vehicleId
  quarter.value=session&&savedTurn()?+(savedTurn()*4).toFixed(3):''
  const measured=session&&profile(vehicleId)
- if(measured){quarter.readOnly=true;quarter.title='左右转弯均值，可在车库修改';quarter.parentElement.firstChild.textContent='平均每圈（秒）'}
+ if(measured){quarter.readOnly=true;quarter.title='左右转弯均值，可在「剧场」中修改';quarter.parentElement.firstChild.textContent='平均每圈（秒）'}
  seconds.value=10
  const turnTime=()=>quarter.value===''&&!quarter.validity.badInput?previewQuarter:+quarter.value/4
  let plan
@@ -1413,7 +1413,7 @@ $('road').onclick=()=>{
   hold.disabled=session?(!runnable(plan)||example):!radio
   const hint=!plan&&(branch||sharp)?'请增加时长或分段画。':!plan?'总时长 1–10 秒，每圈 1.2–16 秒。':!runnable(plan)?
     (proposed||+seconds.value>=10?'转弯过急，请放宽弯道或分段画。':'偏差较大，请点「推荐」或放宽弯道。'):
-    example?'暂按每圈 4.4 秒预演。请到车库标定，或填入实测一圈的用时。':
+    example?'暂按每圈 4.4 秒预演。请到「剧场」标定，或填入实测一圈的用时。':
     '车头对准箭头。换档后请重新测量，空地试车，无避障。'
   note.textContent=(runnable(plan)?(hasReverse(plan)?'含倒车 · 换向 '+plan.masks.filter((m,i)=>m===0&&plan.masks[i-1]!==0).length+' 次。':'')+'蓝线设计 · 橙线预测。':'仅显示原稿。')+
    (plan?.cm?'预计行程 '+(plan.cm/100).toFixed(2)+' m。':'')+

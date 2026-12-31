@@ -36,13 +36,13 @@ We called one of them *Chasing Waves* (追浪). On the way out, the blue car tak
 
 <p align="center">
   <img src="docs/images/eight.png" width="29%" alt="A figure-eight route on the drawing board">
-  <img src="docs/images/garage.png" width="29%" alt="The Garage, where we keep our routines">
+  <img src="docs/images/garage.png" width="29%" alt="The Theater, where we rehearse our routines">
   <img src="docs/images/duet.png" width="29%" alt="The two cars rehearsing Chasing Waves">
 </p>
 
 Those two cars are where our work in Physical AI began.
 
-There’s a tab in Antipolis called the Garage. I like to imagine opening it a few years from now and finding all sorts of robots in there. We’ll have to choreograph *Chasing Waves* all over again.
+There’s a tab in Antipolis called the Theater. I like to imagine opening it a few years from now and finding all sorts of robots on stage. We’ll have to choreograph *Chasing Waves* all over again.
 
 ---
 
@@ -50,7 +50,7 @@ There’s a tab in Antipolis called the Garage. I like to imagine opening it a f
 
 Download and unzip the project, then open [App/Resources/index.html](App/Resources/index.html) in your browser. No car required.
 
-The controls are in Chinese. Choose **车库** (Garage) → **双车节目** (Duets) → **追浪** (Chasing Waves) → **预演** (Preview).
+The controls are in Chinese. Choose **剧场** (Theater) → **双车节目** (Duets) → **追浪** (Chasing Waves) → **预演** (Preview).
 
 ### Project notes
 

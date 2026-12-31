@@ -76,7 +76,7 @@ function finishClip(){
  const clip={name:'驾驶 '+(recordings.reduce((n,c)=>Math.max(n,+c.name.match(/^驾驶 (\d+)$/)?.[1]||0),0)+1),seq}
  if(!saveStore('clips',[clip,...recordings]))return
  recordings.unshift(clip)
- notice('已存入车库 · '+durationText(seq))
+ notice('已保存到「剧场」 · '+durationText(seq))
 }
 recordKey.onclick=()=>{
  if(!canDrive())return
@@ -255,7 +255,7 @@ function tune(id){
 function garage(){
  if(locked)return
  if(manual)mode(false)
- dialog('车库')
+ dialog('剧场')
  const top=node('div','','row studioTop')
  const add=node('button','＋ 编动作'),setup=node('button','车辆标定')
  add.id='compose';setup.id='tune'
@@ -369,7 +369,7 @@ function arranged(seq,style){
 }
 function openClip(clip,initial=paired?1:0){
  dialog(clip.name)
- const top=node('div','','row studioTop'),back=node('button','‹ 车库'),edit=node('button','编辑'),remove=node('button','删除')
+ const top=node('div','','row studioTop'),back=node('button','‹ 剧场'),edit=node('button','编辑'),remove=node('button','删除')
  const canvas=node('canvas','','stage'),choices=node('div','','choices')
  const status=node('div','','row'),now=node('strong'),time=node('small')
  const tip=node('p'),actions=node('div','','row'),demo=node('button','预演'),run=node('button','','primary')
