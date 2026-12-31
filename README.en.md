@@ -8,6 +8,13 @@
 
 <p align="center">A journey into Physical AI, from a single toy car to teams of robots.</p>
 
+<p align="center">
+  <a href="docs/manual.md">Getting started</a> ·
+  <a href="docs/experiments.md">Experiments</a> ·
+  <a href="docs/engineering.md">Developer guide</a> ·
+  <a href="ROADMAP.md">Roadmap</a> (in Chinese)
+</p>
+
 **Project Antipolis began on December 25, 2025.**
 
 We propped up a little radio-controlled car that had cost a few dozen yuan, all four wheels off the ground.
@@ -63,19 +70,3 @@ Those two cars are where our work in Physical AI began.
 A year from now, we might open the Theater in Antipolis and find all sorts of robots on stage.
 
 Then we can choreograph *Chasing Waves* for them all over again.
-
----
-
-### Watch *Chasing Waves*
-
-Download and unzip the project, then open [App/Resources/index.html](App/Resources/index.html) in your browser. No car required.
-
-The controls are in Chinese. Choose **剧场** (Theater) → **双车节目** (Duets) → **追浪** (Chasing Waves) → **预演** (Preview).
-
-### Project notes
-
-The following guides are in Chinese:
-
-[Getting started](docs/manual.md) · [Experiments](docs/experiments.md) · [First test drive](Mac/GP6WCAR.md) · [Developer guide](docs/engineering.md) · [Reading list](docs/reading.md) · [Roadmap](ROADMAP.md)
-
-If you have a robot of your own, we’d love to [hear its story](https://github.com/haoming-luo/Antipolis/issues).

@@ -70,13 +70,3 @@
 一年后，再打开 Antipolis 的「剧场」，台上或许已经有了各式各样的机器人。
 
 到那时，我们可以给它们再排一支「追浪」。
-
----
-
-### 试试「追浪」
-
-下载并解压项目，用浏览器打开 [App/Resources/index.html](App/Resources/index.html)，依次选择「剧场 → 双车节目 → 追浪 → 预演」。没有小车也可以看。
-
-[第一次实车实验的笔记](Mac/GP6WCAR.md) · [Antipolis 研究书架](docs/reading.md)
-
-欢迎在 [Issues](https://github.com/haoming-luo/Antipolis/issues) 里讲讲你和机器人的故事。
