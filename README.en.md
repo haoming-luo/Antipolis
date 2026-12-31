@@ -22,13 +22,17 @@ In 1969, a French engineer named Pierre Laffitte imagined a city of science and 
 
 I’ve always liked that idea of making neighbors of people from different fields.
 
-Engineering school in France gave me the nerve to tackle problems well outside my field. Later, as a researcher, I found that borrowing a way of thinking from another discipline could get me past a problem I’d been stuck on for ages.
+Engineering school in France gave me the nerve to venture outside my own field. In the years since, I’ve often found that a question I’ve been wrestling with for months sounds quite different when someone next door asks it. Sometimes that alone is enough to get me moving again.
 
-When it came time to name our project, I borrowed the old name of the town.
+We borrowed our name from that little town on the northern shore of the Mediterranean. The **A** in our logo is a mountain. On its left slope, Sisyphus leans into a round white stone.
 
-The A in our logo used to have two little white marks beside it. I rounded the top one into a stone. Suddenly the A was a mountain, and there was Sisyphus, leaning into the climb.
+Albert Camus grew up across the Mediterranean, in Algiers. In the last lines of *The Myth of Sisyphus*, his gaze narrows from the mountain to a single grain of the rock. In that grain he finds a world.
 
-Albert Camus grew up on the other side of the Mediterranean. In his telling of the Greek myth, he lingers over the walk back down the mountain. We know a little stretch of ground rather well ourselves. It’s the walk back to the starting line, toy car in hand, ready for another run.
+I’ve spent years in computational mechanics working out how to fit pieces of the physical world into equations. I can follow a stone down a mountainside on a computer, impact by impact, even trace a crack as it opens deep inside the rock.
+
+With Antipolis, I want to make the return journey. I want to give the intelligence taking shape inside a computer a pair of hands, so it can feel the roughness of that stone and learn what it weighs.
+
+The moment I most look forward to is the one when the stone feels a little lighter. A second pair of hands has taken hold at the other end.
 
 ## Then I bought a second car
 

@@ -21,8 +21,8 @@ func band(_ xy:[CGFloat],_ color:[CGFloat]) {
 let snow:[CGFloat]=[1,1,1,1]
 band([122,790,507,220,660,220,877,790,708,790,565,397,313,790],snow)
 band([451,671,521,562,766,562,806,671],snow)
-band([153,527,213,437,295,437,235,527],snow)
-// Sisyphus and the stone follow the slope of the A.
+// The shoulders follow the tangent of the stone; the feet stay level.
+band([146,534,231,399,295,442,233,534],snow)
 c.setFillColor(CGColor(colorSpace:rgb,components:snow)!)
 c.fillEllipse(in:CGRect(x:251,y:291,width:120,height:120))
 let png = NSBitmapImageRep(cgImage:c.makeImage()!).representation(using:.png,properties:[:])!
