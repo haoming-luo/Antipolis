@@ -8,39 +8,49 @@
 
 <p align="center">A journey into Physical AI, from a single toy car to teams of robots.</p>
 
-**On Christmas Day, 2025, we took a toy car for a drive. It went nowhere.**
+**Project Antipolis began on December 25, 2025.**
 
-We’d propped it up with all four wheels off the ground. From my computer, I told it to go forward and, a quarter of a second later, to stop. The wheels spun briefly, then fell still.
+We propped up a little radio-controlled car that had cost a few dozen yuan, all four wheels off the ground.
 
-That was the first run of Project Antipolis.
+At my computer, I worked out how the car communicated over Bluetooth and wrote my first program to drive it.
+
+The wheels spun forward, then stopped. It was all over in a quarter of a second.
+
+That’s where our journey began.
 
 ## A Name from the Mediterranean
 
 Provence-Alpes-Côte d’Azur is one of my favorite parts of France. Follow the Mediterranean coast from Cannes toward Nice and you’ll come to Antibes. More than two thousand years ago, the Greeks called it **Ἀντίπολις**. In the Latin alphabet, that’s Antipolis.
 
-In 1969, a French engineer named Pierre Laffitte imagined a city of science and wisdom in the hills above Antibes. He wanted people in universities, research labs and industry to be neighbors. People who might otherwise never meet would have a chance to get to know one another. The science park that grew out of his idea took its name from the Greek word for wisdom and the old name of the town by the sea: [Sophia Antipolis](https://www.sophia-antipolis.fr/en/history/).
+In 1969, the French engineer Pierre Laffitte imagined a city of science and wisdom in the hills above Antibes. For its name, he paired *sophia*, the Greek word for wisdom, with the ancient name of the town by the sea. Today the hills are home to the science park [Sophia Antipolis](https://www.sophia-antipolis.fr/en/history/).
 
-I’ve always liked that idea of making neighbors of people from different fields.
+Across the Mediterranean lies Algiers, where Albert Camus grew up. He ends *The Myth of Sisyphus* with a line I keep coming back to: “One must imagine Sisyphus happy.”
 
-Engineering school in France gave me the nerve to venture outside my own field. In the years since, I’ve often found that a question I’ve been wrestling with for months sounds quite different when someone next door asks it. Sometimes that alone is enough to get me moving again.
+The **A** in our logo is a mountain. On its left slope, Sisyphus leans into a round white stone. What moves me is that he knows the stone will roll back down. Still, he begins again, finding meaning in the climb itself.
 
-We borrowed our name from that little town on the northern shore of the Mediterranean. The **A** in our logo is a mountain. On its left slope, Sisyphus leans into a round white stone.
+Engineering school in France gave me the confidence to take on unfamiliar problems. Later, as a researcher, I’d sometimes spend a long time stuck on a problem, only to find a way through by borrowing a perspective from another field. That’s what I love about working across disciplines. It’s often where a new idea begins.
 
-Albert Camus grew up across the Mediterranean, in Algiers. In the last lines of *The Myth of Sisyphus*, his gaze narrows from the mountain to a single grain of the rock. In that grain he finds a world.
+So we named the project Antipolis, in the hope that people who see the world differently might meet here and set off together into the unknown.
 
-I’ve spent years in computational mechanics working out how to fit pieces of the physical world into equations. I can follow a stone down a mountainside on a computer, impact by impact, even trace a crack as it opens deep inside the rock.
+## Then along came a second car
 
-With Antipolis, I want to make the return journey. I want to give the intelligence taking shape inside a computer a pair of hands, so it can feel the roughness of that stone and learn what it weighs.
+We wrote an iPhone app for the car. All I wanted at first was to draw a line on the screen and have the car follow it.
 
-The moment I most look forward to is the one when the stone feels a little lighter. A second pair of hands has taken hold at the other end.
+One day I drew a W. The little car on my screen drew me a circle.
 
-## Then I bought a second car
+Your fingertip can change direction anywhere on a screen. A car has a turning radius. Our first challenge in bringing AI into the physical world turned out to be the three sharp corners of a W.
 
-All I’d wanted at first was to draw a line on my phone and have the car follow it. One day I drew a W. The little car on my screen went around in a circle.
+And that’s how a toy car got us into kinematics and path planning.
 
-By the time we had two cars, we were choreographing duets.
+Then I bought another one.
 
-We called one of them *Chasing Waves* (追浪). On the way out, the blue car takes the lead, with the orange car just behind. On the way home, they trade places.
+We started choreographing duets. One of them, *Chasing Waves* (追浪), lasts fifteen seconds.
+
+The blue car sweeps into an S-bend. The orange car sets off 1.8 seconds later. On the way back, the orange car leads and the blue car follows.
+
+Start them together and the two cars are mirror images of each other. Stagger their starts by 1.8 seconds and you can almost see one wave chasing the next.
+
+It reminds me of rap. The trick isn’t how fast you go. It’s where you pause. I suspect art and technology have something in common deep down.
 
 <p align="center">
   <img src="docs/images/eight.png" width="29%" alt="A figure-eight route on the drawing board">
@@ -50,7 +60,9 @@ We called one of them *Chasing Waves* (追浪). On the way out, the blue car tak
 
 Those two cars are where our work in Physical AI began.
 
-There’s a tab in Antipolis called the Theater. I like to imagine opening it a few years from now and finding all sorts of robots on stage. We’ll have to choreograph *Chasing Waves* all over again.
+A year from now, we might open the Theater in Antipolis and find all sorts of robots on stage.
+
+Then we can choreograph *Chasing Waves* for them all over again.
 
 ---
 
