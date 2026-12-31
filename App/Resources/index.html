@@ -309,6 +309,20 @@ function eight(){
  return [center,...arc,center.slice(),...arc.map(([x,y])=>[x,408-y]),center.slice()]
 }
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
+// One continuous stroke. Enter the zero at its base, loop around it,
+// then follow the right edge back up into the second 2.
+function year2027(){
+ const two=x=>[[0,180],[4,166],[12,155],[24,148],[38,146],[51,150],
+  [60,160],[63,173],[60,187],[52,201],[3,255],[1,261],[7,264],[51,264]]
+  .map(([dx,y])=>[x+dx,y])
+ const oval=Array.from({length:33},(_,i)=>{
+  const a=i*Math.PI/16
+  return [137+30*Math.sin(a),205+59*Math.cos(a)]
+ })
+ return [...two(25),...oval,...oval.slice(1,9),[170,195],...two(186),
+  [248,260],[254,251],[257,233],[265,174],[265,151],[269,146],
+  [331,146],[336,149],[336,155],[323,176],[303,208],[287,240],[279,264]]
+}
 const zigzag=[[35,92],[108,315],[180,94],[253,315],[325,92]]
 const tee=[[45,85],[315,85],[180,85],[180,330]]
 function project(p,a,b){
@@ -456,17 +470,17 @@ function update(){
  $('pct').textContent=$('speed').value+'%'
  $('go').innerHTML=icon(playing?'pause':'play')+(playing?'暂停模拟':progress>0&&progress<length?'继续模拟':'模拟行驶')
  if(practice)$('meta').textContent=(hasReverse(practice)?'含倒车':'前进')+' · '+(practice.ms/1000*50/+$('speed').value).toFixed(1)+' 秒模拟'
- else if(branch||sharp)$('meta').textContent='转弯空间不足'
+ else if(branch||sharp)$('meta').textContent='模拟用时 '+(length/(+$('speed').value*1.9)).toFixed(1)+' 秒'
  else if(!path.length)$('meta').textContent='也可以从路线库开始'
  $('reset').disabled=!playing&&!progress
- $('go').disabled=length<1||!!(branch||sharp)&&!practice;$('save').disabled=length<1
+ $('go').disabled=length<1;$('save').disabled=length<1
  $('road').disabled=length<20
  $('road').hidden=manual
  $('road').textContent=session?'实车路线':'看规划'
  $('redo').disabled=!redoList.length
  $('undo').disabled=!historyList.length;$('clear').disabled=!path.length
  if(gesture)for(const id of ['go','reset','save','road','undo','redo','clear'])$(id).disabled=true
- $('hint').firstChild.textContent=locked?'遥控已锁定 · 长按下方按钮解锁':manual?(session?'实车遥控 · 轨迹仅为估计':'模拟模式 · 未连接实车'):playing?'仅模拟 · 不驱动小车':!path.length?'点按加点，或直接画线':branch?(practice?'前进 → 倒车 → 转入支线':'请拉长横线或支线，留出转弯空间'):sharp?(practice?(hasReverse(practice)?'橙色箭头表示倒车方向':'按画线顺序行驶'):'请减少急弯，或分段画'):path.length===2?'再从线中间画一笔，可规划折返':'拖动圆点调整 · 从终点续画'
+ $('hint').firstChild.textContent=locked?'遥控已锁定 · 长按下方按钮解锁':manual?(session?'实车遥控 · 轨迹仅为估计':'模拟模式 · 未连接实车'):playing?'仅模拟 · 不驱动小车':!path.length?'点按加点，或直接画线':branch?(practice?'前进 → 倒车 → 转入支线':'请拉长横线或支线，留出转弯空间'):sharp?(practice?(hasReverse(practice)?'橙色箭头表示倒车方向':'按画线顺序行驶'):'仅沿线预演 · 实车请分段画'):path.length===2?'再从线中间画一笔，可规划折返':'拖动圆点调整 · 从终点续画'
 }
 function stroke(points,color,w,dash=[]){
  if(!points.length)return
@@ -770,16 +784,21 @@ $('library').onclick=()=>{
  const fresh=node('button','＋ 新建空白路线','fresh')
  fresh.onclick=()=>{if(path.length)$('clear').click();panel.close()}
  box.append(fresh,list)
- ;[{name:'回旋赛道',path:sample},{name:'八字绕桩',path:eight()},{name:'T 字折返',path:tee},{name:'连续折返',path:zigzag},...saved].forEach((r,i)=>{
+ const builtins=[
+  {name:'回旋赛道',path:sample},{name:'八字绕桩',path:eight()},
+  {name:'2027',path:year2027(),label:'一笔画'},
+  {name:'T 字折返',path:tee,label:'含倒车'},{name:'连续折返',path:zigzag,label:'含倒车'}
+ ]
+ ;[...builtins,...saved].forEach((r,i)=>{
   let row=node('div','','row'),open=node('button',r.name)
   open.onclick=()=>{remember();path=r.path.slice();routeName=r.name;compute();panel.close()}
   row.append(open)
-  if(i>3){
+  if(i>=builtins.length){
    const remove=node('button');remove.innerHTML=icon('trash');remove.setAttribute('aria-label','删除'+r.name)
    remove.onclick=()=>{if(remove.textContent!=='确认删除'){remove.textContent='确认删除';return}
     if(storeRoutes(saved.filter(item=>item!==r)))$('library').click()}
    row.append(remove)
-  }else row.append(node('small',i>=2?'含倒车':'示例'))
+  }else row.append(node('small',r.label||'示例'))
   list.append(row)
  })
 }

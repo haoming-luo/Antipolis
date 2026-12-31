@@ -26,6 +26,10 @@ Engineering school in France gave me the nerve to tackle problems well outside m
 
 When it came time to name our project, I borrowed the old name of the town.
 
+The A in our logo used to have two little white marks beside it. I rounded the top one into a stone. Suddenly the A was a mountain, and there was Sisyphus, leaning into the climb.
+
+Albert Camus grew up on the other side of the Mediterranean. In his telling of the Greek myth, he lingers over the walk back down the mountain. We know a little stretch of ground rather well ourselves. It’s the walk back to the starting line, toy car in hand, ready for another run.
+
 ## Then I bought a second car
 
 All I’d wanted at first was to draw a line on my phone and have the car follow it. One day I drew a W. The little car on my screen went around in a circle.
